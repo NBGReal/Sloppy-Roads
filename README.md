@@ -10,7 +10,7 @@ Built from [CleanroomModTemplate](https://github.com/CleanroomMC/CleanroomModTem
 
 ## Development
 
-1. Run `./gradlew extractConventions applyLicenseHeader`.
+1. Run `./gradlew extractConventions`.
 2. Run `./gradlew runClient`.
 
 The version is computed from git tags, `./gradlew -q printVersion` prints the current value.
