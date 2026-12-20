@@ -1,8 +1,3 @@
-/*
- * Copyright (c) 2026 CleanroomMC contributors
- * SPDX-License-Identifier: LGPL-3.0-only
- */
-
 package com.nbg.sloppyroads;
 
 import net.minecraftforge.fml.common.Mod;
