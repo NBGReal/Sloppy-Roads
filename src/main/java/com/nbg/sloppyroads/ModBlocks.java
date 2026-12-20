@@ -1,12 +1,6 @@
-/*
- * Copyright (c) 2026 CleanroomMC contributors
- * SPDX-License-Identifier: LGPL-3.0-only
- */
-
 package com.nbg.sloppyroads;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
@@ -29,9 +23,8 @@ public final class ModBlocks {
     private static Block createAsphalt() {
         Block block = new Block(Material.ROCK, MapColor.BLACK);
         block.setRegistryName(ASPHALT_ID);
-        block.setUnlocalizedName(SloppyRoads.MOD_ID + ".asphalt");
+        block.setTranslationKey(SloppyRoads.MOD_ID + ".asphalt");
         block.setCreativeTab(CreativeTabs.BUILDING_BLOCKS);
-        block.setSoundType(SoundType.STONE);
         block.setHardness(2.0F);
         block.setResistance(10.0F);
         block.setHarvestLevel("pickaxe", 0);
