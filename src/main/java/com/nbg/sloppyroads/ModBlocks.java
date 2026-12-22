@@ -15,19 +15,21 @@ import java.util.Objects;
 @Mod.EventBusSubscriber(modid = SloppyRoads.MOD_ID)
 public final class ModBlocks {
 
-    public static final Block BLACK_ASPHALT = createAsphalt("black_asphalt", MapColor.BLACK);
-    public static final Block DARK_GREY_ASPHALT = createAsphalt("dark_grey_asphalt", MapColor.GRAY);
-    public static final Block GRAY_ASPHALT = createAsphalt("gray_asphalt", MapColor.STONE);
-    public static final Block LIGHT_GRAY_ASPHALT = createAsphalt("light_gray_asphalt", MapColor.SILVER);
+    public static final AsphaltBlock BLACK_ASPHALT = createAsphalt("black_asphalt", "Black Asphalt", MapColor.BLACK);
+    public static final AsphaltBlock DARK_GREY_ASPHALT = createAsphalt("dark_grey_asphalt", "Dark Gray Asphalt",
+            MapColor.GRAY);
+    public static final AsphaltBlock GRAY_ASPHALT = createAsphalt("gray_asphalt", "Gray Asphalt", MapColor.STONE);
+    public static final AsphaltBlock LIGHT_GRAY_ASPHALT = createAsphalt("light_gray_asphalt", "Light Gray Asphalt",
+            MapColor.SILVER);
 
     /** Every asphalt block, darkest first. */
-    public static final List<Block> ALL = Collections.unmodifiableList(
+    public static final List<AsphaltBlock> ALL = Collections.unmodifiableList(
             Arrays.asList(BLACK_ASPHALT, DARK_GREY_ASPHALT, GRAY_ASPHALT, LIGHT_GRAY_ASPHALT));
 
     private ModBlocks() { }
 
-    private static Block createAsphalt(String name, MapColor color) {
-        Block block = new AsphaltBlock(color);
+    private static AsphaltBlock createAsphalt(String name, String englishName, MapColor color) {
+        AsphaltBlock block = new AsphaltBlock(color, englishName);
         block.setRegistryName(SloppyRoads.MOD_ID, name);
         block.setTranslationKey(SloppyRoads.MOD_ID + "." + name);
         block.setCreativeTab(SloppyRoadsTab.INSTANCE);
@@ -39,14 +41,14 @@ public final class ModBlocks {
 
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
-        for (Block block : ALL) {
+        for (AsphaltBlock block : ALL) {
             event.getRegistry().register(block);
         }
     }
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
-        for (Block block : ALL) {
+        for (AsphaltBlock block : ALL) {
             event.getRegistry()
                     .register(new AsphaltItem(block).setRegistryName(Objects.requireNonNull(block.getRegistryName())));
         }

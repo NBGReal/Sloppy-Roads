@@ -3,6 +3,6 @@ itemGroup.sloppyroads=Sloppy Roads
 sloppyroads.asphalt.height=%s (%spx)
 
 tile.sloppyroads.black_asphalt.name=Black Asphalt
-tile.sloppyroads.dark_grey_asphalt.name=Dark Grey Asphalt
+tile.sloppyroads.dark_grey_asphalt.name=Dark Gray Asphalt
 tile.sloppyroads.gray_asphalt.name=Gray Asphalt
 tile.sloppyroads.light_gray_asphalt.name=Light Gray Asphalt

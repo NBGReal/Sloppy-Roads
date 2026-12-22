@@ -27,9 +27,17 @@ public class AsphaltBlock extends Block {
 
     private static final AxisAlignedBB[] BOUNDS = createBounds();
 
-    public AsphaltBlock(MapColor color) {
+    private final String englishName;
+
+    public AsphaltBlock(MapColor color, String englishName) {
         super(Material.ROCK, color);
+        this.englishName = englishName;
         setDefaultState(blockState.getBaseState().withProperty(VARIANT, 0));
+    }
+
+    /** The name shown when the language file has no entry for this block. */
+    public String getEnglishName() {
+        return englishName;
     }
 
     public static int heightInPixels(int variant) {
