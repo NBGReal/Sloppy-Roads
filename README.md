@@ -6,8 +6,14 @@ Built from [CleanroomModTemplate](https://github.com/CleanroomMC/CleanroomModTem
 
 ## Content
 
-- **Asphalt** (`sloppyroads:asphalt`, metadata 0): a full-sized block with a plain black 16x16 texture.
-- **Asphalt layers**: the same block as metadata variants 1-7, 14 down to 2 pixels tall in steps of 2, with matching hitboxes.
+Four asphalt blocks, each with a plain solid-colour 16x16 texture:
+
+- `sloppyroads:black_asphalt`
+- `sloppyroads:dark_grey_asphalt`
+- `sloppyroads:gray_asphalt`
+- `sloppyroads:light_gray_asphalt`
+
+Each one has eight metadata variants with matching hitboxes: 0 is the full block, then 14, 12, 10, 8, 6, 4 and 2 pixels tall.
 
 ## Development
 

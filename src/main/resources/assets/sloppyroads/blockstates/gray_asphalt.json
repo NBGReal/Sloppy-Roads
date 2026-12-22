@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "variant=0": {
+      "model": "sloppyroads:gray_asphalt"
+    },
+    "variant=1": {
+      "model": "sloppyroads:gray_asphalt_14px"
+    },
+    "variant=2": {
+      "model": "sloppyroads:gray_asphalt_12px"
+    },
+    "variant=3": {
+      "model": "sloppyroads:gray_asphalt_10px"
+    },
+    "variant=4": {
+      "model": "sloppyroads:gray_asphalt_8px"
+    },
+    "variant=5": {
+      "model": "sloppyroads:gray_asphalt_6px"
+    },
+    "variant=6": {
+      "model": "sloppyroads:gray_asphalt_4px"
+    },
+    "variant=7": {
+      "model": "sloppyroads:gray_asphalt_2px"
+    }
+  }
+}

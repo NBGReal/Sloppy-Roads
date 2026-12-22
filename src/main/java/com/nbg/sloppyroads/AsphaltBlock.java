@@ -27,8 +27,8 @@ public class AsphaltBlock extends Block {
 
     private static final AxisAlignedBB[] BOUNDS = createBounds();
 
-    public AsphaltBlock() {
-        super(Material.ROCK, MapColor.BLACK);
+    public AsphaltBlock(MapColor color) {
+        super(Material.ROCK, color);
         setDefaultState(blockState.getBaseState().withProperty(VARIANT, 0));
     }
 
@@ -36,9 +36,9 @@ public class AsphaltBlock extends Block {
         return 16 - variant * 2;
     }
 
-    /** Name of the block and item models for a variant, without the mod id. */
-    public static String modelName(int variant) {
-        return variant == 0 ? "asphalt" : "asphalt_" + heightInPixels(variant) + "px";
+    /** Name of the block and item models for a variant of the block called {@code baseName}, without the mod id. */
+    public static String modelName(String baseName, int variant) {
+        return variant == 0 ? baseName : baseName + "_" + heightInPixels(variant) + "px";
     }
 
     private static AxisAlignedBB[] createBounds() {

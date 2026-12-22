@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "sloppyroads:blocks/light_gray_asphalt"
+  }
+}
