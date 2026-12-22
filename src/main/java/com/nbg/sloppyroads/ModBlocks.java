@@ -2,7 +2,6 @@ package com.nbg.sloppyroads;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -31,7 +30,7 @@ public final class ModBlocks {
         Block block = new AsphaltBlock(color);
         block.setRegistryName(SloppyRoads.MOD_ID, name);
         block.setTranslationKey(SloppyRoads.MOD_ID + "." + name);
-        block.setCreativeTab(CreativeTabs.BUILDING_BLOCKS);
+        block.setCreativeTab(SloppyRoadsTab.INSTANCE);
         block.setHardness(2.0F);
         block.setResistance(10.0F);
         block.setHarvestLevel("pickaxe", 0);

@@ -6,7 +6,7 @@ Built from [CleanroomModTemplate](https://github.com/CleanroomMC/CleanroomModTem
 
 ## Content
 
-Four asphalt blocks, each with a plain solid-colour 16x16 texture:
+Four asphalt blocks, each with a plain solid-colour 16x16 texture, all in the "Sloppy Roads" creative tab:
 
 - `sloppyroads:black_asphalt`
 - `sloppyroads:dark_grey_asphalt`
