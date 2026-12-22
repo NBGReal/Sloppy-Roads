@@ -1,8 +1,9 @@
 tile.sloppyroads.asphalt.name=Asphalt
-tile.sloppyroads.asphalt_2px.name=Asphalt (2px)
-tile.sloppyroads.asphalt_4px.name=Asphalt (4px)
-tile.sloppyroads.asphalt_6px.name=Asphalt (6px)
-tile.sloppyroads.asphalt_8px.name=Asphalt (8px)
-tile.sloppyroads.asphalt_10px.name=Asphalt (10px)
-tile.sloppyroads.asphalt_12px.name=Asphalt (12px)
-tile.sloppyroads.asphalt_14px.name=Asphalt (14px)
+tile.sloppyroads.asphalt.0.name=Asphalt
+tile.sloppyroads.asphalt.1.name=Asphalt (14px)
+tile.sloppyroads.asphalt.2.name=Asphalt (12px)
+tile.sloppyroads.asphalt.3.name=Asphalt (10px)
+tile.sloppyroads.asphalt.4.name=Asphalt (8px)
+tile.sloppyroads.asphalt.5.name=Asphalt (6px)
+tile.sloppyroads.asphalt.6.name=Asphalt (4px)
+tile.sloppyroads.asphalt.7.name=Asphalt (2px)
