@@ -31,6 +31,8 @@ public final class ClientModels {
         ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(ModBlocks.ASPHALT_MIXER), 0,
                 new ModelResourceLocation(Objects.requireNonNull(ModBlocks.ASPHALT_MIXER.getRegistryName()),
                         "inventory"));
+        ModelLoader.setCustomModelResourceLocation(ModItems.ASPHALT_MIXER_MAINBOARD, 0, new ModelResourceLocation(
+                Objects.requireNonNull(ModItems.ASPHALT_MIXER_MAINBOARD.getRegistryName()), "inventory"));
     }
 
 }

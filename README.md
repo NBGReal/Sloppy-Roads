@@ -28,6 +28,26 @@ Each one has eight metadata variants with matching hitboxes: 0 is the full block
 
 The output goes in the slot on the right. Hoppers can fill the inputs and empty the output.
 
+## Crafting
+
+The mixer needs two **Asphalt Mixer Mainboards** (`sloppyroads:asphalt_mixer_mainboard`).
+
+Mainboard (the repeater and comparator can swap sides):
+
+| | | |
+|---|---|---|
+| Iron Ingot | Redstone | Iron Ingot |
+| Repeater | Green Dye | Comparator |
+| Iron Ingot | Redstone | Iron Ingot |
+
+Asphalt Mixer:
+
+| | | |
+|---|---|---|
+| Iron Block | Mainboard | Iron Block |
+| Redstone Block | Glass Pane | Redstone Block |
+| Iron Block | Mainboard | Iron Block |
+
 ## Development
 
 1. Run `./gradlew extractConventions`.

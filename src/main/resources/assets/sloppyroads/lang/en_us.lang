@@ -13,3 +13,5 @@ gui.sloppyroads.asphalt_mixer.gravel=Gravel
 gui.sloppyroads.asphalt_mixer.sand=Sand
 gui.sloppyroads.asphalt_mixer.coal=Coal
 gui.sloppyroads.asphalt_mixer.dye=Dye
+
+item.sloppyroads.asphalt_mixer_mainboard.name=Asphalt Mixer Mainboard
