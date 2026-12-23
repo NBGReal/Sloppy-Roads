@@ -66,6 +66,8 @@ dependencies {
     if (dependOnHei) {
         implementation 'mezz:jei:4.36.1:dev'
     } else {
+        // compiled against for the JEI/HEI plugin, but still optional for players
+        compileOnly 'mezz:jei:4.36.1:dev'
         runtimeOnly 'mezz:jei:4.36.1:dev'
     }
 }

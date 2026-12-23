@@ -72,6 +72,10 @@ Advanced Asphalt Mixer:
 | Advanced Mainboard | Asphalt Mixer | Advanced Mainboard |
 | Steel Ingot | Steel Ingot | Steel Ingot |
 
+## JEI/HEI
+
+With Just Enough Items or Had Enough Items installed, the mixer recipes have their own "Asphalt Mixing" page. Look up any asphalt block or a mixer, or click the progress arrow in a mixer.
+
 ## Development
 
 1. Run `./gradlew extractConventions`.
