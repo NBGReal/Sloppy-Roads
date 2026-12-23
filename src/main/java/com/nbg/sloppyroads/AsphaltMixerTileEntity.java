@@ -19,7 +19,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.oredict.OreDictionary;
 
 /**
- * Makes one asphalt block from two gravel, two sand, two coal and, optionally, one dye. Without a dye the block is
+ * Makes 16 asphalt blocks from 12 gravel, 12 sand, 2 coal and, optionally, one dye. Without a dye the blocks are
  * black, gray dye makes dark gray, light gray dye makes gray and white dye (or bone meal) makes light gray.
  */
 public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
@@ -31,8 +31,11 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
     public static final int OUTPUT = 4;
     public static final int SLOT_COUNT = 5;
 
-    /** How many gravel, sand and coal one block takes. */
-    public static final int MATERIAL_PER_BLOCK = 2;
+    /** What one batch takes, and how many blocks it makes. */
+    public static final int GRAVEL_PER_BATCH = 12;
+    public static final int SAND_PER_BATCH = 12;
+    public static final int COAL_PER_BATCH = 2;
+    public static final int BLOCKS_PER_BATCH = 16;
 
     private static final int DEFAULT_PROCESS_TICKS = 80;
 
@@ -191,28 +194,28 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
         markDirty();
     }
 
-    /** The block the current inputs would make, or an empty stack when something is missing. */
+    /** The blocks the current inputs would make, or an empty stack when something is missing. */
     private ItemStack findResult() {
-        for (int slot : new int[] { GRAVEL, SAND, COAL }) {
-            if (inventory.getStackInSlot(slot).getCount() < MATERIAL_PER_BLOCK) {
-                return ItemStack.EMPTY;
-            }
+        if (inventory.getStackInSlot(GRAVEL).getCount() < GRAVEL_PER_BATCH
+                || inventory.getStackInSlot(SAND).getCount() < SAND_PER_BATCH
+                || inventory.getStackInSlot(COAL).getCount() < COAL_PER_BATCH) {
+            return ItemStack.EMPTY;
         }
         AsphaltBlock block = colourFor(inventory.getStackInSlot(DYE));
-        return block == null ? ItemStack.EMPTY : new ItemStack(block);
+        return block == null ? ItemStack.EMPTY : new ItemStack(block, BLOCKS_PER_BATCH);
     }
 
     private boolean hasRoomFor(ItemStack result) {
         ItemStack output = inventory.getStackInSlot(OUTPUT);
         return output.isEmpty()
                 || output.getItem() == result.getItem() && output.getMetadata() == result.getMetadata()
-                        && output.getCount() < output.getMaxStackSize();
+                        && output.getCount() + result.getCount() <= output.getMaxStackSize();
     }
 
     private void craft(ItemStack result) {
-        inventory.extractItem(GRAVEL, MATERIAL_PER_BLOCK, false);
-        inventory.extractItem(SAND, MATERIAL_PER_BLOCK, false);
-        inventory.extractItem(COAL, MATERIAL_PER_BLOCK, false);
+        inventory.extractItem(GRAVEL, GRAVEL_PER_BATCH, false);
+        inventory.extractItem(SAND, SAND_PER_BATCH, false);
+        inventory.extractItem(COAL, COAL_PER_BATCH, false);
         if (!inventory.getStackInSlot(DYE).isEmpty()) {
             inventory.extractItem(DYE, 1, false);
         }
