@@ -11,6 +11,8 @@ import net.minecraft.util.ITickable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.energy.CapabilityEnergy;
+import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
@@ -32,7 +34,12 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
     /** How many gravel, sand and coal one block takes. */
     public static final int MATERIAL_PER_BLOCK = 2;
 
-    private static final int DEFAULT_PROCESS_TICKS = 200;
+    private static final int DEFAULT_PROCESS_TICKS = 80;
+
+    public static final int ENERGY_CAPACITY = 80000;
+    public static final int ENERGY_PER_TICK = 80;
+
+    private final MixerEnergy energy = new MixerEnergy();
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
 
@@ -138,6 +145,14 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
         return inventory;
     }
 
+    public int getEnergy() {
+        return energy.getEnergyStored();
+    }
+
+    public void setEnergy(int amount) {
+        energy.set(amount);
+    }
+
     public int getProgress() {
         return progress;
     }
@@ -165,12 +180,15 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
             }
             return;
         }
+        if (!energy.consume(ENERGY_PER_TICK)) {
+            return;
+        }
         progress++;
         if (progress >= getProcessTicks()) {
             craft(result);
             progress = 0;
-            markDirty();
         }
+        markDirty();
     }
 
     /** The block the current inputs would make, or an empty stack when something is missing. */
@@ -216,13 +234,17 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
 
     @Override
     public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
-        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY || super.hasCapability(capability, facing);
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY || capability == CapabilityEnergy.ENERGY
+                || super.hasCapability(capability, facing);
     }
 
     @Override
     public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
         if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
             return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(automation);
+        }
+        if (capability == CapabilityEnergy.ENERGY) {
+            return CapabilityEnergy.ENERGY.cast(energy);
         }
         return super.getCapability(capability, facing);
     }
@@ -232,6 +254,7 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
         super.writeToNBT(compound);
         compound.setTag("Inventory", inventory.serializeNBT());
         compound.setInteger("Progress", progress);
+        compound.setInteger("Energy", energy.getEnergyStored());
         return compound;
     }
 
@@ -240,6 +263,37 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
         super.readFromNBT(compound);
         inventory.deserializeNBT(compound.getCompoundTag("Inventory"));
         progress = compound.getInteger("Progress");
+        energy.set(compound.getInteger("Energy"));
+    }
+
+    /** Takes power from outside and only gives it to the mixer itself. */
+    private final class MixerEnergy extends EnergyStorage {
+
+        private MixerEnergy() {
+            super(ENERGY_CAPACITY, ENERGY_CAPACITY, 0);
+        }
+
+        @Override
+        public int receiveEnergy(int maxReceive, boolean simulate) {
+            int received = super.receiveEnergy(maxReceive, simulate);
+            if (received > 0 && !simulate) {
+                markDirty();
+            }
+            return received;
+        }
+
+        private boolean consume(int amount) {
+            if (energy < amount) {
+                return false;
+            }
+            energy -= amount;
+            return true;
+        }
+
+        private void set(int amount) {
+            energy = Math.max(0, Math.min(amount, capacity));
+        }
+
     }
 
 }

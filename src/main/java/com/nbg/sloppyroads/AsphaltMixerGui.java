@@ -13,12 +13,15 @@ public class AsphaltMixerGui extends GuiContainer {
             "textures/gui/asphalt_mixer.png");
 
     /** The progress arrow sits between the labels and the output, and its filled copy is in the texture sheet. */
-    private static final int ARROW_X = 92;
+    private static final int ARROW_X = 84;
     private static final int ARROW_Y = 47;
     private static final int ARROW_WIDTH = 24;
     private static final int ARROW_HEIGHT = 17;
     private static final int ARROW_FILLED_U = 176;
     private static final int ARROW_FILLED_V = 0;
+
+    private static final int ENERGY_FILLED_U = 200;
+    private static final int ENERGY_FILLED_V = 0;
 
     private static final int TEXT_COLOUR = 0x404040;
 
@@ -36,6 +39,11 @@ public class AsphaltMixerGui extends GuiContainer {
         drawDefaultBackground();
         super.drawScreen(mouseX, mouseY, partialTicks);
         renderHoveredToolTip(mouseX, mouseY);
+        if (isPointInRegion(AsphaltMixerContainer.ENERGY_X, AsphaltMixerContainer.ENERGY_Y,
+                AsphaltMixerContainer.ENERGY_WIDTH, AsphaltMixerContainer.ENERGY_HEIGHT, mouseX, mouseY)) {
+            drawHoveringText(container.getTile().getEnergy() + " / " + AsphaltMixerTileEntity.ENERGY_CAPACITY + " RF",
+                    mouseX, mouseY);
+        }
     }
 
     @Override
@@ -48,6 +56,11 @@ public class AsphaltMixerGui extends GuiContainer {
         int width = Math.min(ARROW_WIDTH, tile.getProgress() * ARROW_WIDTH / total);
         drawTexturedModalRect(guiLeft + ARROW_X, guiTop + ARROW_Y, ARROW_FILLED_U, ARROW_FILLED_V, width,
                 ARROW_HEIGHT);
+        int full = AsphaltMixerContainer.ENERGY_HEIGHT;
+        int height = (int) ((long) tile.getEnergy() * full / AsphaltMixerTileEntity.ENERGY_CAPACITY);
+        drawTexturedModalRect(guiLeft + AsphaltMixerContainer.ENERGY_X,
+                guiTop + AsphaltMixerContainer.ENERGY_Y + full - height, ENERGY_FILLED_U,
+                ENERGY_FILLED_V + full - height, AsphaltMixerContainer.ENERGY_WIDTH, height);
     }
 
     @Override

@@ -18,7 +18,7 @@ import java.util.Objects;
 public final class ModBlocks {
 
     /** Ticks the first mixer tier needs for one block. */
-    private static final int BASIC_MIXER_TICKS = 200;
+    private static final int BASIC_MIXER_TICKS = 80;
 
     public static final AsphaltBlock BLACK_ASPHALT = createAsphalt("black_asphalt", "Black Asphalt", MapColor.BLACK);
     public static final AsphaltBlock DARK_GREY_ASPHALT = createAsphalt("dark_grey_asphalt", "Dark Gray Asphalt",

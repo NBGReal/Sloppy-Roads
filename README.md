@@ -17,7 +17,7 @@ Each one has eight metadata variants with matching hitboxes: 0 is the full block
 
 ## Asphalt Mixer
 
-`sloppyroads:asphalt_mixer` makes the asphalt. Put gravel, sand and coal (or charcoal) in the three input slots and it makes one full block from two of each, taking 10 seconds. A dye in the fourth slot picks the colour and is used up too:
+`sloppyroads:asphalt_mixer` makes the asphalt. Put gravel, sand and coal (or charcoal) in the three input slots and it makes one full block from two of each, taking 4 seconds. It uses 80 RF per tick while working (6,400 RF per block) and stores up to 80,000 RF. A dye in the fourth slot picks the colour and is used up too:
 
 | Dye | Asphalt |
 |---|---|

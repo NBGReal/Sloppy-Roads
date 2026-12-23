@@ -16,15 +16,22 @@ public class AsphaltMixerContainer extends Container {
     /** Slot positions, shared with the background texture. */
     public static final int INPUT_X = 8;
     public static final int[] INPUT_Y = { 20, 38, 56, 74 };
-    public static final int OUTPUT_X = 146;
+    public static final int OUTPUT_X = 127;
     public static final int OUTPUT_Y = 47;
     public static final int GUI_HEIGHT = 188;
+    public static final int ENERGY_X = 156;
+    public static final int ENERGY_Y = 20;
+    public static final int ENERGY_WIDTH = 12;
+    public static final int ENERGY_HEIGHT = 70;
 
     private static final int PLAYER_INVENTORY_Y = 106;
     private static final int PROGRESS_ID = 0;
+    private static final int ENERGY_LOW_ID = 1;
+    private static final int ENERGY_HIGH_ID = 2;
 
     private final AsphaltMixerTileEntity tile;
     private int lastProgress = -1;
+    private int lastEnergy = -1;
 
     public AsphaltMixerContainer(InventoryPlayer playerInventory, AsphaltMixerTileEntity tile) {
         this.tile = tile;
@@ -73,6 +80,15 @@ public class AsphaltMixerContainer extends Container {
             }
             lastProgress = progress;
         }
+        // Window properties only carry 16 bits, so the energy goes over in two halves.
+        int energy = tile.getEnergy();
+        if (energy != lastEnergy) {
+            for (IContainerListener listener : listeners) {
+                listener.sendWindowProperty(this, ENERGY_LOW_ID, energy & 0xFFFF);
+                listener.sendWindowProperty(this, ENERGY_HIGH_ID, energy >>> 16);
+            }
+            lastEnergy = energy;
+        }
     }
 
     @Override
@@ -80,6 +96,10 @@ public class AsphaltMixerContainer extends Container {
     public void updateProgressBar(int id, int data) {
         if (id == PROGRESS_ID) {
             tile.setProgress(data);
+        } else if (id == ENERGY_LOW_ID) {
+            tile.setEnergy((tile.getEnergy() & 0xFFFF0000) | (data & 0xFFFF));
+        } else if (id == ENERGY_HIGH_ID) {
+            tile.setEnergy((tile.getEnergy() & 0xFFFF) | ((data & 0xFFFF) << 16));
         }
     }
 
