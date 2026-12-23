@@ -33,6 +33,13 @@ public final class ClientModels {
                         "inventory"));
         ModelLoader.setCustomModelResourceLocation(ModItems.ASPHALT_MIXER_MAINBOARD, 0, new ModelResourceLocation(
                 Objects.requireNonNull(ModItems.ASPHALT_MIXER_MAINBOARD.getRegistryName()), "inventory"));
+        registerItemModel(ModBlocks.ARROW_PAINT);
+        registerItemModel(ModBlocks.WARNING_PAINT);
+    }
+
+    private static void registerItemModel(Block block) {
+        ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0,
+                new ModelResourceLocation(Objects.requireNonNull(block.getRegistryName()), "inventory"));
     }
 
 }

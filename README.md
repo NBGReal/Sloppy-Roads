@@ -48,6 +48,10 @@ Asphalt Mixer:
 | Redstone Block | Glass Pane | Redstone Block |
 | Iron Block | Mainboard | Iron Block |
 
+## Road Paint
+
+**Arrow** (`sloppyroads:arrow_paint`) and **Warning** (`sloppyroads:warning_paint`) are placed on top of any asphalt block, at any height. They face the way you are looking, have no collision, and drop if the asphalt under them is removed.
+
 ## Development
 
 1. Run `./gradlew extractConventions`.

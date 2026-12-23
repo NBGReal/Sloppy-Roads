@@ -33,7 +33,19 @@ public final class ModBlocks {
 
     public static final AsphaltMixerBlock ASPHALT_MIXER = createMixer("asphalt_mixer", BASIC_MIXER_TICKS);
 
+    public static final RoadPaintBlock ARROW_PAINT = createPaint("arrow_paint");
+    public static final RoadPaintBlock WARNING_PAINT = createPaint("warning_paint");
+
     private ModBlocks() { }
+
+    private static RoadPaintBlock createPaint(String name) {
+        RoadPaintBlock block = new RoadPaintBlock();
+        block.setRegistryName(SloppyRoads.MOD_ID, name);
+        block.setTranslationKey(SloppyRoads.MOD_ID + "." + name);
+        block.setCreativeTab(SloppyRoadsTab.INSTANCE);
+        block.setHardness(0.2F);
+        return block;
+    }
 
     private static AsphaltBlock createAsphalt(String name, String englishName, MapColor color) {
         AsphaltBlock block = new AsphaltBlock(color, englishName);
@@ -63,6 +75,8 @@ public final class ModBlocks {
             event.getRegistry().register(block);
         }
         event.getRegistry().register(ASPHALT_MIXER);
+        event.getRegistry().register(ARROW_PAINT);
+        event.getRegistry().register(WARNING_PAINT);
         GameRegistry.registerTileEntity(AsphaltMixerTileEntity.class,
                 new ResourceLocation(SloppyRoads.MOD_ID, "asphalt_mixer"));
     }
@@ -76,6 +90,12 @@ public final class ModBlocks {
         event.getRegistry()
                 .register(new NamedItemBlock(ASPHALT_MIXER, "Asphalt Mixer")
                         .setRegistryName(Objects.requireNonNull(ASPHALT_MIXER.getRegistryName())));
+        event.getRegistry()
+                .register(new NamedItemBlock(ARROW_PAINT, "Arrow")
+                        .setRegistryName(Objects.requireNonNull(ARROW_PAINT.getRegistryName())));
+        event.getRegistry()
+                .register(new NamedItemBlock(WARNING_PAINT, "Warning")
+                        .setRegistryName(Objects.requireNonNull(WARNING_PAINT.getRegistryName())));
     }
 
 }

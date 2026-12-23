@@ -15,3 +15,6 @@ gui.sloppyroads.asphalt_mixer.coal=Coal
 gui.sloppyroads.asphalt_mixer.dye=Dye
 
 item.sloppyroads.asphalt_mixer_mainboard.name=Asphalt Mixer Mainboard
+
+tile.sloppyroads.arrow_paint.name=Arrow
+tile.sloppyroads.warning_paint.name=Warning
