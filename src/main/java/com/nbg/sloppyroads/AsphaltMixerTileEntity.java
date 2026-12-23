@@ -40,7 +40,7 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
     private static final int DEFAULT_PROCESS_TICKS = 80;
 
     public static final int ENERGY_CAPACITY = 80000;
-    public static final int ENERGY_PER_TICK = 80;
+    private static final int DEFAULT_ENERGY_PER_TICK = 80;
 
     private final MixerEnergy energy = new MixerEnergy();
 
@@ -170,6 +170,12 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
                 : DEFAULT_PROCESS_TICKS;
     }
 
+    public int getEnergyPerTick() {
+        return getBlockType() instanceof AsphaltMixerBlock
+                ? ((AsphaltMixerBlock) getBlockType()).getEnergyPerTick()
+                : DEFAULT_ENERGY_PER_TICK;
+    }
+
     @Override
     public void update() {
         if (world.isRemote) {
@@ -183,7 +189,7 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
             }
             return;
         }
-        if (!energy.consume(ENERGY_PER_TICK)) {
+        if (!energy.consume(getEnergyPerTick())) {
             return;
         }
         progress++;

@@ -17,22 +17,34 @@ import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-/** The asphalt mixer. {@code processTicks} is how long it takes to make one block, which is what sets the tier. */
+/** An asphalt mixer. The tiers differ in how long a batch takes and how much power it draws while working. */
 public class AsphaltMixerBlock extends Block {
 
     public static final PropertyDirection FACING = BlockHorizontal.FACING;
 
+    private final String englishName;
     private final int processTicks;
+    private final int energyPerTick;
 
-    public AsphaltMixerBlock(int processTicks) {
+    public AsphaltMixerBlock(String englishName, int processTicks, int energyPerTick) {
         super(Material.IRON);
+        this.englishName = englishName;
         this.processTicks = processTicks;
+        this.energyPerTick = energyPerTick;
         setSoundType(SoundType.METAL);
         setDefaultState(blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH));
     }
 
+    public String getEnglishName() {
+        return englishName;
+    }
+
     public int getProcessTicks() {
         return processTicks;
+    }
+
+    public int getEnergyPerTick() {
+        return energyPerTick;
     }
 
     @Override

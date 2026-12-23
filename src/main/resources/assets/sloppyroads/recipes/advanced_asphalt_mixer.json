@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SSS",
+    "BMB",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "ingotSteel"
+    },
+    "B": {
+      "item": "sloppyroads:advanced_asphalt_mixer_mainboard"
+    },
+    "M": {
+      "item": "sloppyroads:asphalt_mixer"
+    }
+  },
+  "result": {
+    "item": "sloppyroads:advanced_asphalt_mixer"
+  }
+}

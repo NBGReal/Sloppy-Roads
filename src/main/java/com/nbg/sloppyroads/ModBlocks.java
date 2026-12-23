@@ -17,8 +17,11 @@ import java.util.Objects;
 @Mod.EventBusSubscriber(modid = SloppyRoads.MOD_ID)
 public final class ModBlocks {
 
-    /** Ticks the first mixer tier needs for one block. */
+    /** Ticks per batch and RF per tick of each mixer tier. */
     private static final int BASIC_MIXER_TICKS = 80;
+    private static final int BASIC_MIXER_POWER = 80;
+    private static final int ADVANCED_MIXER_TICKS = 40;
+    private static final int ADVANCED_MIXER_POWER = 100;
 
     public static final AsphaltBlock BLACK_ASPHALT = createAsphalt("black_asphalt", "Black Asphalt", MapColor.BLACK);
     public static final AsphaltBlock DARK_GREY_ASPHALT = createAsphalt("dark_grey_asphalt", "Dark Gray Asphalt",
@@ -31,7 +34,10 @@ public final class ModBlocks {
     public static final List<AsphaltBlock> ALL = Collections.unmodifiableList(
             Arrays.asList(BLACK_ASPHALT, DARK_GREY_ASPHALT, GRAY_ASPHALT, LIGHT_GRAY_ASPHALT));
 
-    public static final AsphaltMixerBlock ASPHALT_MIXER = createMixer("asphalt_mixer", BASIC_MIXER_TICKS);
+    public static final AsphaltMixerBlock ASPHALT_MIXER = createMixer("asphalt_mixer", "Asphalt Mixer",
+            BASIC_MIXER_TICKS, BASIC_MIXER_POWER);
+    public static final AsphaltMixerBlock ADVANCED_ASPHALT_MIXER = createMixer("advanced_asphalt_mixer",
+            "Advanced Asphalt Mixer", ADVANCED_MIXER_TICKS, ADVANCED_MIXER_POWER);
 
     public static final RoadPaintBlock ARROW_PAINT = createPaint("arrow_paint");
     public static final RoadPaintBlock WARNING_PAINT = createPaint("warning_paint");
@@ -58,8 +64,9 @@ public final class ModBlocks {
         return block;
     }
 
-    private static AsphaltMixerBlock createMixer(String name, int processTicks) {
-        AsphaltMixerBlock block = new AsphaltMixerBlock(processTicks);
+    private static AsphaltMixerBlock createMixer(String name, String englishName, int processTicks,
+            int energyPerTick) {
+        AsphaltMixerBlock block = new AsphaltMixerBlock(englishName, processTicks, energyPerTick);
         block.setRegistryName(SloppyRoads.MOD_ID, name);
         block.setTranslationKey(SloppyRoads.MOD_ID + "." + name);
         block.setCreativeTab(SloppyRoadsTab.INSTANCE);
@@ -75,6 +82,7 @@ public final class ModBlocks {
             event.getRegistry().register(block);
         }
         event.getRegistry().register(ASPHALT_MIXER);
+        event.getRegistry().register(ADVANCED_ASPHALT_MIXER);
         event.getRegistry().register(ARROW_PAINT);
         event.getRegistry().register(WARNING_PAINT);
         GameRegistry.registerTileEntity(AsphaltMixerTileEntity.class,
@@ -87,9 +95,11 @@ public final class ModBlocks {
             event.getRegistry()
                     .register(new AsphaltItem(block).setRegistryName(Objects.requireNonNull(block.getRegistryName())));
         }
-        event.getRegistry()
-                .register(new NamedItemBlock(ASPHALT_MIXER, "Asphalt Mixer")
-                        .setRegistryName(Objects.requireNonNull(ASPHALT_MIXER.getRegistryName())));
+        for (AsphaltMixerBlock mixer : Arrays.asList(ASPHALT_MIXER, ADVANCED_ASPHALT_MIXER)) {
+            event.getRegistry()
+                    .register(new NamedItemBlock(mixer, mixer.getEnglishName())
+                            .setRegistryName(Objects.requireNonNull(mixer.getRegistryName())));
+        }
         event.getRegistry()
                 .register(new NamedItemBlock(ARROW_PAINT, "Arrow")
                         .setRegistryName(Objects.requireNonNull(ARROW_PAINT.getRegistryName())));

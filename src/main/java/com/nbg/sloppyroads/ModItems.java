@@ -11,6 +11,8 @@ public final class ModItems {
 
     public static final Item ASPHALT_MIXER_MAINBOARD = createItem("asphalt_mixer_mainboard",
             "Asphalt Mixer Mainboard");
+    public static final Item ADVANCED_ASPHALT_MIXER_MAINBOARD = createItem("advanced_asphalt_mixer_mainboard",
+            "Advanced Asphalt Mixer Mainboard");
 
     private ModItems() { }
 
@@ -25,6 +27,7 @@ public final class ModItems {
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
         event.getRegistry().register(ASPHALT_MIXER_MAINBOARD);
+        event.getRegistry().register(ADVANCED_ASPHALT_MIXER_MAINBOARD);
     }
 
 }

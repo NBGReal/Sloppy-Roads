@@ -1,5 +1,6 @@
 package com.nbg.sloppyroads;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.util.ResourceLocation;
@@ -65,8 +66,12 @@ public class AsphaltMixerGui extends GuiContainer {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        fontRenderer.drawString(Lang.translate("tile.sloppyroads.asphalt_mixer.name", "Asphalt Mixer"), 8, 6,
-                TEXT_COLOUR);
+        Block block = container.getTile().getBlockType();
+        if (block instanceof AsphaltMixerBlock) {
+            String title = Lang.translate(block.getTranslationKey() + ".name",
+                    ((AsphaltMixerBlock) block).getEnglishName());
+            fontRenderer.drawString(title, 8, 6, TEXT_COLOUR);
+        }
         drawInputLabel(0, Lang.translate("gui.sloppyroads.asphalt_mixer.gravel", "Gravel"));
         drawInputLabel(1, Lang.translate("gui.sloppyroads.asphalt_mixer.sand", "Sand"));
         drawInputLabel(2, Lang.translate("gui.sloppyroads.asphalt_mixer.coal", "Coal"));

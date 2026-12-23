@@ -52,6 +52,26 @@ Asphalt Mixer:
 
 **Arrow** (`sloppyroads:arrow_paint`) and **Warning** (`sloppyroads:warning_paint`) are placed on top of any asphalt block, at any height. They face the way you are looking, have no collision, and drop if the asphalt under them is removed.
 
+## Advanced Asphalt Mixer
+
+`sloppyroads:advanced_asphalt_mixer` takes the same batches in 2 seconds at 100 RF per tick (4,000 RF per batch).
+
+Advanced Mainboard (steel is any mod's `ingotSteel`):
+
+| | | |
+|---|---|---|
+| Steel Ingot | Redstone Block | Steel Ingot |
+| Gold Ingot | Mainboard | Gold Ingot |
+| Steel Ingot | Redstone Block | Steel Ingot |
+
+Advanced Asphalt Mixer:
+
+| | | |
+|---|---|---|
+| Steel Ingot | Steel Ingot | Steel Ingot |
+| Advanced Mainboard | Asphalt Mixer | Advanced Mainboard |
+| Steel Ingot | Steel Ingot | Steel Ingot |
+
 ## Development
 
 1. Run `./gradlew extractConventions`.

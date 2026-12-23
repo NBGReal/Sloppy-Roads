@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SRS",
+    "GBG",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "ingotSteel"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "sloppyroads:asphalt_mixer_mainboard"
+    }
+  },
+  "result": {
+    "item": "sloppyroads:advanced_asphalt_mixer_mainboard"
+  }
+}

@@ -35,6 +35,11 @@ public final class ClientModels {
                 Objects.requireNonNull(ModItems.ASPHALT_MIXER_MAINBOARD.getRegistryName()), "inventory"));
         registerItemModel(ModBlocks.ARROW_PAINT);
         registerItemModel(ModBlocks.WARNING_PAINT);
+        registerItemModel(ModBlocks.ADVANCED_ASPHALT_MIXER);
+        ModelLoader.setCustomModelResourceLocation(ModItems.ADVANCED_ASPHALT_MIXER_MAINBOARD, 0,
+                new ModelResourceLocation(
+                        Objects.requireNonNull(ModItems.ADVANCED_ASPHALT_MIXER_MAINBOARD.getRegistryName()),
+                        "inventory"));
     }
 
     private static void registerItemModel(Block block) {
