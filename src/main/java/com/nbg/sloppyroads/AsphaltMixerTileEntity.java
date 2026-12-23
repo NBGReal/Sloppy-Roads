@@ -1,0 +1,245 @@
+package com.nbg.sloppyroads;
+
+import net.minecraft.init.Items;
+import net.minecraft.inventory.InventoryHelper;
+import net.minecraft.item.EnumDyeColor;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.ITickable;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.oredict.OreDictionary;
+
+/**
+ * Makes one asphalt block from two gravel, two sand, two coal and, optionally, one dye. Without a dye the block is
+ * black, gray dye makes dark gray, light gray dye makes gray and white dye (or bone meal) makes light gray.
+ */
+public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
+
+    public static final int GRAVEL = 0;
+    public static final int SAND = 1;
+    public static final int COAL = 2;
+    public static final int DYE = 3;
+    public static final int OUTPUT = 4;
+    public static final int SLOT_COUNT = 5;
+
+    /** How many gravel, sand and coal one block takes. */
+    public static final int MATERIAL_PER_BLOCK = 2;
+
+    private static final int DEFAULT_PROCESS_TICKS = 200;
+
+    private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return isValidInput(slot, stack);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return isValidInput(slot, stack) ? super.insertItem(slot, stack, simulate) : stack;
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            markDirty();
+        }
+
+    };
+
+    /** What hoppers and pipes see: anything valid goes in, and only the output comes out. */
+    private final IItemHandler automation = new IItemHandler() {
+
+        @Override
+        public int getSlots() {
+            return SLOT_COUNT;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return inventory.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return inventory.insertItem(slot, stack, simulate);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return slot == OUTPUT ? inventory.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return inventory.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return inventory.isItemValid(slot, stack);
+        }
+
+    };
+
+    private int progress;
+
+    public static boolean isValidInput(int slot, ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        return switch (slot) {
+            case GRAVEL -> matchesOre(stack, "gravel");
+            case SAND -> matchesOre(stack, "sand");
+            case COAL -> stack.getItem() == Items.COAL || matchesOre(stack, "coal") || matchesOre(stack, "charcoal");
+            case DYE -> colourFor(stack) != null;
+            default -> false;
+        };
+    }
+
+    /** The asphalt a dye makes, black for no dye at all, or null for a dye that makes nothing. */
+    public static AsphaltBlock colourFor(ItemStack dye) {
+        if (dye.isEmpty()) {
+            return ModBlocks.BLACK_ASPHALT;
+        }
+        if (dye.getItem() != Items.DYE) {
+            return null;
+        }
+        int damage = dye.getMetadata();
+        if (damage == EnumDyeColor.GRAY.getDyeDamage()) {
+            return ModBlocks.DARK_GREY_ASPHALT;
+        }
+        if (damage == EnumDyeColor.SILVER.getDyeDamage()) {
+            return ModBlocks.GRAY_ASPHALT;
+        }
+        if (damage == EnumDyeColor.WHITE.getDyeDamage()) {
+            return ModBlocks.LIGHT_GRAY_ASPHALT;
+        }
+        return null;
+    }
+
+    private static boolean matchesOre(ItemStack stack, String ore) {
+        int id = OreDictionary.getOreID(ore);
+        for (int candidate : OreDictionary.getOreIDs(stack)) {
+            if (candidate == id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public ItemStackHandler getInventory() {
+        return inventory;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public void setProgress(int progress) {
+        this.progress = progress;
+    }
+
+    public int getProcessTicks() {
+        return getBlockType() instanceof AsphaltMixerBlock
+                ? ((AsphaltMixerBlock) getBlockType()).getProcessTicks()
+                : DEFAULT_PROCESS_TICKS;
+    }
+
+    @Override
+    public void update() {
+        if (world.isRemote) {
+            return;
+        }
+        ItemStack result = findResult();
+        if (result.isEmpty() || !hasRoomFor(result)) {
+            if (progress != 0) {
+                progress = 0;
+                markDirty();
+            }
+            return;
+        }
+        progress++;
+        if (progress >= getProcessTicks()) {
+            craft(result);
+            progress = 0;
+            markDirty();
+        }
+    }
+
+    /** The block the current inputs would make, or an empty stack when something is missing. */
+    private ItemStack findResult() {
+        for (int slot : new int[] { GRAVEL, SAND, COAL }) {
+            if (inventory.getStackInSlot(slot).getCount() < MATERIAL_PER_BLOCK) {
+                return ItemStack.EMPTY;
+            }
+        }
+        AsphaltBlock block = colourFor(inventory.getStackInSlot(DYE));
+        return block == null ? ItemStack.EMPTY : new ItemStack(block);
+    }
+
+    private boolean hasRoomFor(ItemStack result) {
+        ItemStack output = inventory.getStackInSlot(OUTPUT);
+        return output.isEmpty()
+                || output.getItem() == result.getItem() && output.getMetadata() == result.getMetadata()
+                        && output.getCount() < output.getMaxStackSize();
+    }
+
+    private void craft(ItemStack result) {
+        inventory.extractItem(GRAVEL, MATERIAL_PER_BLOCK, false);
+        inventory.extractItem(SAND, MATERIAL_PER_BLOCK, false);
+        inventory.extractItem(COAL, MATERIAL_PER_BLOCK, false);
+        if (!inventory.getStackInSlot(DYE).isEmpty()) {
+            inventory.extractItem(DYE, 1, false);
+        }
+        ItemStack output = inventory.getStackInSlot(OUTPUT);
+        if (output.isEmpty()) {
+            inventory.setStackInSlot(OUTPUT, result.copy());
+        } else {
+            ItemStack grown = output.copy();
+            grown.grow(result.getCount());
+            inventory.setStackInSlot(OUTPUT, grown);
+        }
+    }
+
+    public void dropContents(World world, BlockPos pos) {
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            InventoryHelper.spawnItemStack(world, pos.getX(), pos.getY(), pos.getZ(), inventory.getStackInSlot(slot));
+        }
+    }
+
+    @Override
+    public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY || super.hasCapability(capability, facing);
+    }
+
+    @Override
+    public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
+        if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+            return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(automation);
+        }
+        return super.getCapability(capability, facing);
+    }
+
+    @Override
+    public NBTTagCompound writeToNBT(NBTTagCompound compound) {
+        super.writeToNBT(compound);
+        compound.setTag("Inventory", inventory.serializeNBT());
+        compound.setInteger("Progress", progress);
+        return compound;
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound compound) {
+        super.readFromNBT(compound);
+        inventory.deserializeNBT(compound.getCompoundTag("Inventory"));
+        progress = compound.getInteger("Progress");
+    }
+
+}

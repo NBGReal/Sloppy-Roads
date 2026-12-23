@@ -6,3 +6,10 @@ tile.sloppyroads.black_asphalt.name=Black Asphalt
 tile.sloppyroads.dark_grey_asphalt.name=Dark Gray Asphalt
 tile.sloppyroads.gray_asphalt.name=Gray Asphalt
 tile.sloppyroads.light_gray_asphalt.name=Light Gray Asphalt
+
+tile.sloppyroads.asphalt_mixer.name=Asphalt Mixer
+
+gui.sloppyroads.asphalt_mixer.gravel=Gravel
+gui.sloppyroads.asphalt_mixer.sand=Sand
+gui.sloppyroads.asphalt_mixer.coal=Coal
+gui.sloppyroads.asphalt_mixer.dye=Dye

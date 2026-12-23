@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sloppyroads:asphalt_mixer"
+    },
+    "facing=east": {
+      "model": "sloppyroads:asphalt_mixer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sloppyroads:asphalt_mixer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sloppyroads:asphalt_mixer",
+      "y": 270
+    }
+  }
+}

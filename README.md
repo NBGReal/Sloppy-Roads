@@ -15,6 +15,19 @@ Four asphalt blocks, each with a plain solid-colour 16x16 texture, all in the "S
 
 Each one has eight metadata variants with matching hitboxes: 0 is the full block, then 14, 12, 10, 8, 6, 4 and 2 pixels tall.
 
+## Asphalt Mixer
+
+`sloppyroads:asphalt_mixer` makes the asphalt. Put gravel, sand and coal (or charcoal) in the three input slots and it makes one full block from two of each, taking 10 seconds. A dye in the fourth slot picks the colour and is used up too:
+
+| Dye | Asphalt |
+|---|---|
+| none | Black |
+| Gray dye | Dark Gray |
+| Light gray dye | Gray |
+| White dye or bone meal | Light Gray |
+
+The output goes in the slot on the right. Hoppers can fill the inputs and empty the output.
+
 ## Development
 
 1. Run `./gradlew extractConventions`.
