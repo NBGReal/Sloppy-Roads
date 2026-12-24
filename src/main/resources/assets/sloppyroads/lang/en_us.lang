@@ -58,3 +58,5 @@ tile.sloppyroads.mid_corner_left_paint.name=Mid Corner Left
 tile.sloppyroads.mid_corner_right_paint.name=Mid Corner Right
 tile.sloppyroads.parallel_stripes_paint.name=Parallel Stripes
 tile.sloppyroads.thick_parallel_stripes_paint.name=Thick Parallel Stripes
+tile.sloppyroads.thick_mid_corner_left_paint.name=Thick Mid Corner Left
+tile.sloppyroads.thick_mid_corner_right_paint.name=Thick Mid Corner Right

@@ -73,6 +73,8 @@ public final class ModBlocks {
             { "thick_corner_line_paint", "Thick Corner Line" },
             { "mid_corner_left_paint", "Mid Corner Left" },
             { "mid_corner_right_paint", "Mid Corner Right" },
+            { "thick_mid_corner_left_paint", "Thick Mid Corner Left" },
+            { "thick_mid_corner_right_paint", "Thick Mid Corner Right" },
             { "parallel_stripes_paint", "Parallel Stripes" },
             { "thick_parallel_stripes_paint", "Thick Parallel Stripes" },
     };
