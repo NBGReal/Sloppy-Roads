@@ -4,6 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
+import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
@@ -22,6 +23,8 @@ public class AsphaltMixerBlock extends Block {
 
     public static final PropertyDirection FACING = BlockHorizontal.FACING;
 
+    public static final PropertyBool ACTIVE = PropertyBool.create("active");
+
     private final String englishName;
     private final int processTicks;
     private final int energyPerTick;
@@ -32,7 +35,7 @@ public class AsphaltMixerBlock extends Block {
         this.processTicks = processTicks;
         this.energyPerTick = energyPerTick;
         setSoundType(SoundType.METAL);
-        setDefaultState(blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH));
+        setDefaultState(blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(ACTIVE, false));
     }
 
     public String getEnglishName() {
@@ -49,18 +52,20 @@ public class AsphaltMixerBlock extends Block {
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, FACING);
+        return new BlockStateContainer(this, FACING, ACTIVE);
     }
 
     @Override
     @SuppressWarnings("deprecation")
     public IBlockState getStateFromMeta(int meta) {
-        return getDefaultState().withProperty(FACING, EnumFacing.byHorizontalIndex(meta & 3));
+        return getDefaultState()
+                .withProperty(FACING, EnumFacing.byHorizontalIndex(meta & 3))
+                .withProperty(ACTIVE, (meta & 4) != 0);
     }
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        return state.getValue(FACING).getHorizontalIndex();
+        return state.getValue(FACING).getHorizontalIndex() | (state.getValue(ACTIVE) ? 4 : 0);
     }
 
     /** The front of the mixer faces the player who places it. */

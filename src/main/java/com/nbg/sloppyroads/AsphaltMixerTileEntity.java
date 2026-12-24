@@ -1,6 +1,7 @@
 package com.nbg.sloppyroads;
 
 import net.minecraft.init.Items;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
@@ -100,6 +101,34 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
 
     private int progress;
 
+    /** Ticks the mixer stays on after it last did any work, so a patchy power supply does not make it flicker. */
+    private static final int IDLE_DELAY = 20;
+
+    private int idleTicks = IDLE_DELAY;
+
+    /** The client's mixing sound. Typed loosely because the sound classes do not exist on a server. */
+    Object soundHandle;
+
+    public boolean isActive() {
+        IBlockState state = world.getBlockState(pos);
+        return state.getBlock() instanceof AsphaltMixerBlock && state.getValue(AsphaltMixerBlock.ACTIVE);
+    }
+
+    private void updateActive(boolean working) {
+        idleTicks = working ? 0 : Math.min(idleTicks + 1, IDLE_DELAY);
+        boolean active = idleTicks < IDLE_DELAY;
+        IBlockState state = world.getBlockState(pos);
+        if (state.getBlock() instanceof AsphaltMixerBlock && state.getValue(AsphaltMixerBlock.ACTIVE) != active) {
+            world.setBlockState(pos, state.withProperty(AsphaltMixerBlock.ACTIVE, active), 3);
+        }
+    }
+
+    /** Switching on and off changes the block state, which must not replace this tile entity and its contents. */
+    @Override
+    public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
+        return oldState.getBlock() != newState.getBlock();
+    }
+
     public static boolean isValidInput(int slot, ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -179,6 +208,7 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
     @Override
     public void update() {
         if (world.isRemote) {
+            MixerSound.tick(this);
             return;
         }
         ItemStack result = findResult();
@@ -187,11 +217,14 @@ public class AsphaltMixerTileEntity extends TileEntity implements ITickable {
                 progress = 0;
                 markDirty();
             }
+            updateActive(false);
             return;
         }
         if (!energy.consume(getEnergyPerTick())) {
+            updateActive(false);
             return;
         }
+        updateActive(true);
         progress++;
         if (progress >= getProcessTicks()) {
             craft(result);

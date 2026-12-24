@@ -1,0 +1,12 @@
+{
+  "asphalt_mixing": {
+    "category": "block",
+    "subtitle": "subtitles.sloppyroads.asphalt_mixing",
+    "sounds": [
+      {
+        "name": "sloppyroads:asphalt_mixing",
+        "stream": false
+      }
+    ]
+  }
+}

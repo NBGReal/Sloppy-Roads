@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "active=false,facing=north": {
       "model": "sloppyroads:asphalt_mixer"
     },
-    "facing=east": {
+    "active=false,facing=east": {
       "model": "sloppyroads:asphalt_mixer",
       "y": 90
     },
-    "facing=south": {
+    "active=false,facing=south": {
       "model": "sloppyroads:asphalt_mixer",
       "y": 180
     },
-    "facing=west": {
+    "active=false,facing=west": {
       "model": "sloppyroads:asphalt_mixer",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "sloppyroads:asphalt_mixer_on"
+    },
+    "active=true,facing=east": {
+      "model": "sloppyroads:asphalt_mixer_on",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "sloppyroads:asphalt_mixer_on",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "sloppyroads:asphalt_mixer_on",
       "y": 270
     }
   }

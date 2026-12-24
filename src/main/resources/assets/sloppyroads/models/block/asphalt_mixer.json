@@ -7,8 +7,8 @@
     64
   ],
   "textures": {
-    "0": "sloppyroads:blocks/asphalt_mixer",
-    "particle": "sloppyroads:blocks/asphalt_mixer"
+    "0": "sloppyroads:blocks/asphalt_mixer_off",
+    "particle": "sloppyroads:blocks/asphalt_mixer_off"
   },
   "elements": [
     {

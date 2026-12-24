@@ -1,3 +1,7 @@
 {
-  "parent": "sloppyroads:block/asphalt_mixer"
+  "parent": "sloppyroads:block/asphalt_mixer",
+  "textures": {
+    "0": "sloppyroads:blocks/advanced_asphalt_mixer_off",
+    "particle": "sloppyroads:blocks/advanced_asphalt_mixer_off"
+  }
 }
