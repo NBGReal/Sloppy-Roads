@@ -1,124 +1,49 @@
 {
+  "forge_marker": 1,
+  "defaults": {
+    "textures": {
+      "paint": "sloppyroads:blocks/straight_line_paint",
+      "particle": "sloppyroads:blocks/straight_line_paint"
+    }
+  },
   "variants": {
-    "facing=north,layer=0": {
-      "model": "sloppyroads:straight_line_paint_0"
+    "facing": {
+      "north": {},
+      "east": {
+        "y": 90
+      },
+      "south": {
+        "y": 180
+      },
+      "west": {
+        "y": 270
+      }
     },
-    "facing=east,layer=0": {
-      "model": "sloppyroads:straight_line_paint_0",
-      "y": 90
-    },
-    "facing=south,layer=0": {
-      "model": "sloppyroads:straight_line_paint_0",
-      "y": 180
-    },
-    "facing=west,layer=0": {
-      "model": "sloppyroads:straight_line_paint_0",
-      "y": 270
-    },
-    "facing=north,layer=1": {
-      "model": "sloppyroads:straight_line_paint_1"
-    },
-    "facing=east,layer=1": {
-      "model": "sloppyroads:straight_line_paint_1",
-      "y": 90
-    },
-    "facing=south,layer=1": {
-      "model": "sloppyroads:straight_line_paint_1",
-      "y": 180
-    },
-    "facing=west,layer=1": {
-      "model": "sloppyroads:straight_line_paint_1",
-      "y": 270
-    },
-    "facing=north,layer=2": {
-      "model": "sloppyroads:straight_line_paint_2"
-    },
-    "facing=east,layer=2": {
-      "model": "sloppyroads:straight_line_paint_2",
-      "y": 90
-    },
-    "facing=south,layer=2": {
-      "model": "sloppyroads:straight_line_paint_2",
-      "y": 180
-    },
-    "facing=west,layer=2": {
-      "model": "sloppyroads:straight_line_paint_2",
-      "y": 270
-    },
-    "facing=north,layer=3": {
-      "model": "sloppyroads:straight_line_paint_3"
-    },
-    "facing=east,layer=3": {
-      "model": "sloppyroads:straight_line_paint_3",
-      "y": 90
-    },
-    "facing=south,layer=3": {
-      "model": "sloppyroads:straight_line_paint_3",
-      "y": 180
-    },
-    "facing=west,layer=3": {
-      "model": "sloppyroads:straight_line_paint_3",
-      "y": 270
-    },
-    "facing=north,layer=4": {
-      "model": "sloppyroads:straight_line_paint_4"
-    },
-    "facing=east,layer=4": {
-      "model": "sloppyroads:straight_line_paint_4",
-      "y": 90
-    },
-    "facing=south,layer=4": {
-      "model": "sloppyroads:straight_line_paint_4",
-      "y": 180
-    },
-    "facing=west,layer=4": {
-      "model": "sloppyroads:straight_line_paint_4",
-      "y": 270
-    },
-    "facing=north,layer=5": {
-      "model": "sloppyroads:straight_line_paint_5"
-    },
-    "facing=east,layer=5": {
-      "model": "sloppyroads:straight_line_paint_5",
-      "y": 90
-    },
-    "facing=south,layer=5": {
-      "model": "sloppyroads:straight_line_paint_5",
-      "y": 180
-    },
-    "facing=west,layer=5": {
-      "model": "sloppyroads:straight_line_paint_5",
-      "y": 270
-    },
-    "facing=north,layer=6": {
-      "model": "sloppyroads:straight_line_paint_6"
-    },
-    "facing=east,layer=6": {
-      "model": "sloppyroads:straight_line_paint_6",
-      "y": 90
-    },
-    "facing=south,layer=6": {
-      "model": "sloppyroads:straight_line_paint_6",
-      "y": 180
-    },
-    "facing=west,layer=6": {
-      "model": "sloppyroads:straight_line_paint_6",
-      "y": 270
-    },
-    "facing=north,layer=7": {
-      "model": "sloppyroads:straight_line_paint_7"
-    },
-    "facing=east,layer=7": {
-      "model": "sloppyroads:straight_line_paint_7",
-      "y": 90
-    },
-    "facing=south,layer=7": {
-      "model": "sloppyroads:straight_line_paint_7",
-      "y": 180
-    },
-    "facing=west,layer=7": {
-      "model": "sloppyroads:straight_line_paint_7",
-      "y": 270
+    "layer": {
+      "0": {
+        "model": "sloppyroads:paint_layer_0"
+      },
+      "1": {
+        "model": "sloppyroads:paint_layer_1"
+      },
+      "2": {
+        "model": "sloppyroads:paint_layer_2"
+      },
+      "3": {
+        "model": "sloppyroads:paint_layer_3"
+      },
+      "4": {
+        "model": "sloppyroads:paint_layer_4"
+      },
+      "5": {
+        "model": "sloppyroads:paint_layer_5"
+      },
+      "6": {
+        "model": "sloppyroads:paint_layer_6"
+      },
+      "7": {
+        "model": "sloppyroads:paint_layer_7"
+      }
     }
   }
 }
