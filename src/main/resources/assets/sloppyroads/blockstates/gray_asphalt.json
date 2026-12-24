@@ -1,28 +1,140 @@
 {
   "variants": {
-    "variant=0": {
-      "model": "sloppyroads:gray_asphalt"
-    },
-    "variant=1": {
-      "model": "sloppyroads:gray_asphalt_14px"
-    },
-    "variant=2": {
-      "model": "sloppyroads:gray_asphalt_12px"
-    },
-    "variant=3": {
-      "model": "sloppyroads:gray_asphalt_10px"
-    },
-    "variant=4": {
-      "model": "sloppyroads:gray_asphalt_8px"
-    },
-    "variant=5": {
-      "model": "sloppyroads:gray_asphalt_6px"
-    },
-    "variant=6": {
-      "model": "sloppyroads:gray_asphalt_4px"
-    },
-    "variant=7": {
-      "model": "sloppyroads:gray_asphalt_2px"
-    }
+    "variant=0": [
+      {
+        "model": "sloppyroads:gray_asphalt"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt",
+        "y": 270
+      }
+    ],
+    "variant=1": [
+      {
+        "model": "sloppyroads:gray_asphalt_14px"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_14px",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_14px",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_14px",
+        "y": 270
+      }
+    ],
+    "variant=2": [
+      {
+        "model": "sloppyroads:gray_asphalt_12px"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_12px",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_12px",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_12px",
+        "y": 270
+      }
+    ],
+    "variant=3": [
+      {
+        "model": "sloppyroads:gray_asphalt_10px"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_10px",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_10px",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_10px",
+        "y": 270
+      }
+    ],
+    "variant=4": [
+      {
+        "model": "sloppyroads:gray_asphalt_8px"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_8px",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_8px",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_8px",
+        "y": 270
+      }
+    ],
+    "variant=5": [
+      {
+        "model": "sloppyroads:gray_asphalt_6px"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_6px",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_6px",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_6px",
+        "y": 270
+      }
+    ],
+    "variant=6": [
+      {
+        "model": "sloppyroads:gray_asphalt_4px"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_4px",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_4px",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_4px",
+        "y": 270
+      }
+    ],
+    "variant=7": [
+      {
+        "model": "sloppyroads:gray_asphalt_2px"
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_2px",
+        "y": 90
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_2px",
+        "y": 180
+      },
+      {
+        "model": "sloppyroads:gray_asphalt_2px",
+        "y": 270
+      }
+    ]
   }
 }
