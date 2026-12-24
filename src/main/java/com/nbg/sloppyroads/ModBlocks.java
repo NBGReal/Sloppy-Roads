@@ -59,6 +59,22 @@ public final class ModBlocks {
             { "crossing_paint", "Crossing" },
             { "hatching_box_paint", "Hatching Box" },
             { "chevron_paint", "Chevron" },
+            { "arrow_head_paint", "Arrow Head" },
+            { "arrow_head_small_paint", "Arrow Head Small" },
+            { "arrow_normal_stem_paint", "Arrow Normal Stem" },
+            { "arrow_thick_stem_paint", "Arrow Thick Stem" },
+            { "arrow_small_normal_stem_paint", "Arrow Small Normal Stem" },
+            { "arrow_small_thick_stem_paint", "Arrow Small Thick Stem" },
+            { "diagonal_line_paint", "Diagonal Line" },
+            { "thick_diagonal_line_paint", "Thick Diagonal Line" },
+            { "short_diagonal_line_paint", "Short Diagonal Line" },
+            { "short_thick_diagonal_line_paint", "Short Thick Diagonal Line" },
+            { "thick_edge_line_paint", "Thick Edge Line" },
+            { "thick_corner_line_paint", "Thick Corner Line" },
+            { "mid_corner_left_paint", "Mid Corner Left" },
+            { "mid_corner_right_paint", "Mid Corner Right" },
+            { "parallel_stripes_paint", "Parallel Stripes" },
+            { "thick_parallel_stripes_paint", "Thick Parallel Stripes" },
     };
 
     public static final List<RoadPaintBlock> PAINTS = createPaints();

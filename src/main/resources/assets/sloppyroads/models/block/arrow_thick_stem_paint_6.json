@@ -1,0 +1,32 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "sloppyroads:blocks/arrow_thick_stem_paint",
+    "paint": "sloppyroads:blocks/arrow_thick_stem_paint"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        -11.75,
+        0
+      ],
+      "to": [
+        16,
+        -11.75,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint"
+        }
+      }
+    }
+  ]
+}

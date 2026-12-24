@@ -1,0 +1,32 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "sloppyroads:blocks/short_thick_diagonal_line_paint",
+    "paint": "sloppyroads:blocks/short_thick_diagonal_line_paint"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        -1.75,
+        0
+      ],
+      "to": [
+        16,
+        -1.75,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint"
+        }
+      }
+    }
+  ]
+}
