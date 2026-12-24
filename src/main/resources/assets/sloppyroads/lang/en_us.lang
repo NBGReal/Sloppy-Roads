@@ -25,3 +25,19 @@ item.sloppyroads.advanced_asphalt_mixer_mainboard.name=Advanced Asphalt Mixer Ma
 jei.sloppyroads.asphalt_mixer=Asphalt Mixing
 
 subtitles.sloppyroads.asphalt_mixing=Asphalt mixer running
+
+tile.sloppyroads.straight_line_paint.name=Straight Line
+tile.sloppyroads.thick_straight_line_paint.name=Thick Straight Line
+tile.sloppyroads.double_straight_line_paint.name=Double Straight Line
+tile.sloppyroads.double_thick_straight_line_paint.name=Double Thick Straight Line
+tile.sloppyroads.short_straight_line_paint.name=Short Straight Line
+tile.sloppyroads.short_thick_straight_line_paint.name=Short Thick Straight Line
+tile.sloppyroads.edge_line_paint.name=Edge Line
+tile.sloppyroads.corner_line_paint.name=Corner Line
+tile.sloppyroads.cross_paint.name=Cross
+tile.sloppyroads.thick_cross_paint.name=Thick Cross
+tile.sloppyroads.double_cross_paint.name=Double Cross
+tile.sloppyroads.double_thick_cross_paint.name=Double Thick Cross
+tile.sloppyroads.crossing_paint.name=Crossing
+tile.sloppyroads.hatching_box_paint.name=Hatching Box
+tile.sloppyroads.chevron_paint.name=Chevron

@@ -34,9 +34,16 @@ public class RoadPaintBlock extends Block {
     /** A quarter of a pixel. */
     private static final double THICKNESS = 1.0 / 64.0;
 
-    public RoadPaintBlock() {
+    private final String englishName;
+
+    public RoadPaintBlock(String englishName) {
         super(Material.CIRCUITS);
+        this.englishName = englishName;
         setDefaultState(blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(LAYER, 0));
+    }
+
+    public String getEnglishName() {
+        return englishName;
     }
 
     @Override

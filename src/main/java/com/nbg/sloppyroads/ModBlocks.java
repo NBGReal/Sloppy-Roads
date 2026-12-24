@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -39,18 +40,42 @@ public final class ModBlocks {
     public static final AsphaltMixerBlock ADVANCED_ASPHALT_MIXER = createMixer("advanced_asphalt_mixer",
             "Advanced Asphalt Mixer", ADVANCED_MIXER_TICKS, ADVANCED_MIXER_POWER);
 
-    public static final RoadPaintBlock ARROW_PAINT = createPaint("arrow_paint");
-    public static final RoadPaintBlock WARNING_PAINT = createPaint("warning_paint");
+    /** Registry name and English name of every road paint, in creative tab order. */
+    private static final String[][] PAINT_NAMES = {
+            { "arrow_paint", "Arrow" },
+            { "warning_paint", "Warning" },
+            { "straight_line_paint", "Straight Line" },
+            { "thick_straight_line_paint", "Thick Straight Line" },
+            { "double_straight_line_paint", "Double Straight Line" },
+            { "double_thick_straight_line_paint", "Double Thick Straight Line" },
+            { "short_straight_line_paint", "Short Straight Line" },
+            { "short_thick_straight_line_paint", "Short Thick Straight Line" },
+            { "edge_line_paint", "Edge Line" },
+            { "corner_line_paint", "Corner Line" },
+            { "cross_paint", "Cross" },
+            { "thick_cross_paint", "Thick Cross" },
+            { "double_cross_paint", "Double Cross" },
+            { "double_thick_cross_paint", "Double Thick Cross" },
+            { "crossing_paint", "Crossing" },
+            { "hatching_box_paint", "Hatching Box" },
+            { "chevron_paint", "Chevron" },
+    };
+
+    public static final List<RoadPaintBlock> PAINTS = createPaints();
 
     private ModBlocks() { }
 
-    private static RoadPaintBlock createPaint(String name) {
-        RoadPaintBlock block = new RoadPaintBlock();
-        block.setRegistryName(SloppyRoads.MOD_ID, name);
-        block.setTranslationKey(SloppyRoads.MOD_ID + "." + name);
-        block.setCreativeTab(SloppyRoadsTab.INSTANCE);
-        block.setHardness(0.2F);
-        return block;
+    private static List<RoadPaintBlock> createPaints() {
+        List<RoadPaintBlock> paints = new ArrayList<>();
+        for (String[] names : PAINT_NAMES) {
+            RoadPaintBlock block = new RoadPaintBlock(names[1]);
+            block.setRegistryName(SloppyRoads.MOD_ID, names[0]);
+            block.setTranslationKey(SloppyRoads.MOD_ID + "." + names[0]);
+            block.setCreativeTab(SloppyRoadsTab.INSTANCE);
+            block.setHardness(0.2F);
+            paints.add(block);
+        }
+        return Collections.unmodifiableList(paints);
     }
 
     private static AsphaltBlock createAsphalt(String name, String englishName, MapColor color) {
@@ -83,8 +108,9 @@ public final class ModBlocks {
         }
         event.getRegistry().register(ASPHALT_MIXER);
         event.getRegistry().register(ADVANCED_ASPHALT_MIXER);
-        event.getRegistry().register(ARROW_PAINT);
-        event.getRegistry().register(WARNING_PAINT);
+        for (RoadPaintBlock paint : PAINTS) {
+            event.getRegistry().register(paint);
+        }
         GameRegistry.registerTileEntity(AsphaltMixerTileEntity.class,
                 new ResourceLocation(SloppyRoads.MOD_ID, "asphalt_mixer"));
     }
@@ -100,12 +126,11 @@ public final class ModBlocks {
                     .register(new NamedItemBlock(mixer, mixer.getEnglishName())
                             .setRegistryName(Objects.requireNonNull(mixer.getRegistryName())));
         }
-        event.getRegistry()
-                .register(new NamedItemBlock(ARROW_PAINT, "Arrow")
-                        .setRegistryName(Objects.requireNonNull(ARROW_PAINT.getRegistryName())));
-        event.getRegistry()
-                .register(new NamedItemBlock(WARNING_PAINT, "Warning")
-                        .setRegistryName(Objects.requireNonNull(WARNING_PAINT.getRegistryName())));
+        for (RoadPaintBlock paint : PAINTS) {
+            event.getRegistry()
+                    .register(new NamedItemBlock(paint, paint.getEnglishName())
+                            .setRegistryName(Objects.requireNonNull(paint.getRegistryName())));
+        }
     }
 
 }

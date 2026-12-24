@@ -50,7 +50,7 @@ Asphalt Mixer:
 
 ## Road Paint
 
-**Arrow** (`sloppyroads:arrow_paint`) and **Warning** (`sloppyroads:warning_paint`) are placed on top of any asphalt block, at any height. They face the way you are looking, have no collision, and drop if the asphalt under them is removed.
+Road paints (Arrow, Warning, Straight Line, Thick Straight Line, Double Straight Line, Double Thick Straight Line, Short Straight Line, Short Thick Straight Line, Edge Line, Corner Line, Cross, Thick Cross, Double Cross, Double Thick Cross, Crossing, Hatching Box, Chevron) are placed on top of any asphalt block, at any height. They face the way you are looking, have no collision, and drop if the asphalt under them is removed.
 
 ## Advanced Asphalt Mixer
 

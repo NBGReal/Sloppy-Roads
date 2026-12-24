@@ -1,0 +1,32 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "sloppyroads:blocks/crossing_paint",
+    "paint": "sloppyroads:blocks/crossing_paint"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        -5.75,
+        0
+      ],
+      "to": [
+        16,
+        -5.75,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint"
+        }
+      }
+    }
+  ]
+}
