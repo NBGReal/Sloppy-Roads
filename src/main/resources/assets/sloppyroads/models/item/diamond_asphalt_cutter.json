@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "sloppyroads:items/diamond_asphalt_cutter"
+  }
+}

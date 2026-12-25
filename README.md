@@ -52,6 +52,12 @@ Asphalt Mixer:
 
 Crafted from a crafting table, a bucket and any three dyes, in any arrangement. Pick a road paint from the grid, switch between white and yellow with the button, and put in white dye (or bone meal) or yellow dye. Each dye makes 16.
 
+## Asphalt Cutters
+
+Right click any asphalt with a cutter to take 2 pixels off the top and drop them as a 2px layer. Cutting a 2px layer removes it. The iron cutter lasts 1,000 cuts, steel 2,500 and diamond 8,500.
+
+Layers of one colour combine shapelessly into a taller one, up to a full block. Up to four pieces fit in the inventory grid; five or more need a crafting table.
+
 ## Road Paint
 
 There are 35 white road paints (`sloppyroads:<shape>_paint_white`) and 33 yellow ones (`sloppyroads:<shape>_paint_yellow`; Arrow and Warning are white only). They are placed on top of any asphalt block, at any height, face the way you are looking, have no collision, and drop if the asphalt under them is removed.

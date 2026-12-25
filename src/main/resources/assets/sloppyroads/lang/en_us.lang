@@ -97,3 +97,7 @@ gui.sloppyroads.paint_bench.white=White
 gui.sloppyroads.paint_bench.yellow=Yellow
 gui.sloppyroads.paint_bench.white_dye=White dye
 gui.sloppyroads.paint_bench.yellow_dye=Yellow dye
+
+item.sloppyroads.iron_asphalt_cutter.name=Iron Asphalt Cutter
+item.sloppyroads.steel_asphalt_cutter.name=Steel Asphalt Cutter
+item.sloppyroads.diamond_asphalt_cutter.name=Diamond Asphalt Cutter

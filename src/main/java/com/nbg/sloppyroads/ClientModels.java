@@ -38,6 +38,11 @@ public final class ClientModels {
         }
         registerItemModel(ModBlocks.ADVANCED_ASPHALT_MIXER);
         registerItemModel(ModBlocks.PAINT_BENCH);
+        for (Item cutter : new Item[] { ModItems.IRON_ASPHALT_CUTTER, ModItems.STEEL_ASPHALT_CUTTER,
+                ModItems.DIAMOND_ASPHALT_CUTTER }) {
+            ModelLoader.setCustomModelResourceLocation(cutter, 0,
+                    new ModelResourceLocation(Objects.requireNonNull(cutter.getRegistryName()), "inventory"));
+        }
         ModelLoader.setCustomModelResourceLocation(ModItems.ADVANCED_ASPHALT_MIXER_MAINBOARD, 0,
                 new ModelResourceLocation(
                         Objects.requireNonNull(ModItems.ADVANCED_ASPHALT_MIXER_MAINBOARD.getRegistryName()),
