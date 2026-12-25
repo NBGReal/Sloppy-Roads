@@ -91,3 +91,9 @@ tile.sloppyroads.thick_mid_corner_left_paint_yellow.name=Thick Mid Corner Left (
 tile.sloppyroads.thick_mid_corner_right_paint_yellow.name=Thick Mid Corner Right (Yellow)
 tile.sloppyroads.parallel_stripes_paint_yellow.name=Parallel Stripes (Yellow)
 tile.sloppyroads.thick_parallel_stripes_paint_yellow.name=Thick Parallel Stripes (Yellow)
+
+tile.sloppyroads.paint_bench.name=Paint Bench
+gui.sloppyroads.paint_bench.white=White
+gui.sloppyroads.paint_bench.yellow=Yellow
+gui.sloppyroads.paint_bench.white_dye=White dye
+gui.sloppyroads.paint_bench.yellow_dye=Yellow dye

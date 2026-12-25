@@ -42,6 +42,11 @@ public class RoadPaintBlock extends Block {
         setDefaultState(blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(LAYER, 0));
     }
 
+    /** Paints come in white and yellow, told apart by the end of the registry name. */
+    public boolean isYellow() {
+        return getRegistryName().getPath().endsWith("_yellow");
+    }
+
     public String getEnglishName() {
         return englishName;
     }

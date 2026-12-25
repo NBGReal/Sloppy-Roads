@@ -37,6 +37,7 @@ public final class ClientModels {
             registerItemModel(paint);
         }
         registerItemModel(ModBlocks.ADVANCED_ASPHALT_MIXER);
+        registerItemModel(ModBlocks.PAINT_BENCH);
         ModelLoader.setCustomModelResourceLocation(ModItems.ADVANCED_ASPHALT_MIXER_MAINBOARD, 0,
                 new ModelResourceLocation(
                         Objects.requireNonNull(ModItems.ADVANCED_ASPHALT_MIXER_MAINBOARD.getRegistryName()),

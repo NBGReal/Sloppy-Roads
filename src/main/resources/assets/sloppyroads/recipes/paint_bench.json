@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dye"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dye"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dye"
+    }
+  ],
+  "result": {
+    "item": "sloppyroads:paint_bench"
+  }
+}

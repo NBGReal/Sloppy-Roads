@@ -114,7 +114,19 @@ public final class ModBlocks {
 
     public static final List<RoadPaintBlock> PAINTS = createPaints();
 
+    public static final PaintBenchBlock PAINT_BENCH = createPaintBench();
+
     private ModBlocks() { }
+
+    private static PaintBenchBlock createPaintBench() {
+        PaintBenchBlock block = new PaintBenchBlock();
+        block.setRegistryName(SloppyRoads.MOD_ID, "paint_bench");
+        block.setTranslationKey(SloppyRoads.MOD_ID + ".paint_bench");
+        block.setCreativeTab(SloppyRoadsTab.INSTANCE);
+        block.setHardness(2.5F);
+        block.setHarvestLevel("axe", 0);
+        return block;
+    }
 
     private static List<RoadPaintBlock> createPaints() {
         List<RoadPaintBlock> paints = new ArrayList<>();
@@ -159,6 +171,7 @@ public final class ModBlocks {
         }
         event.getRegistry().register(ASPHALT_MIXER);
         event.getRegistry().register(ADVANCED_ASPHALT_MIXER);
+        event.getRegistry().register(PAINT_BENCH);
         for (RoadPaintBlock paint : PAINTS) {
             event.getRegistry().register(paint);
         }
@@ -177,6 +190,9 @@ public final class ModBlocks {
                     .register(new NamedItemBlock(mixer, mixer.getEnglishName())
                             .setRegistryName(Objects.requireNonNull(mixer.getRegistryName())));
         }
+        event.getRegistry()
+                .register(new NamedItemBlock(PAINT_BENCH, "Paint Bench")
+                        .setRegistryName(Objects.requireNonNull(PAINT_BENCH.getRegistryName())));
         for (RoadPaintBlock paint : PAINTS) {
             event.getRegistry()
                     .register(new NamedItemBlock(paint, paint.getEnglishName())
