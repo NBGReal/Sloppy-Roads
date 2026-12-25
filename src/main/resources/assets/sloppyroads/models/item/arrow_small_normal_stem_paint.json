@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "sloppyroads:blocks/arrow_small_normal_stem_paint"
-  }
-}

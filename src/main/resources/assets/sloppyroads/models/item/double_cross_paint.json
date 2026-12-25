@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "sloppyroads:blocks/double_cross_paint"
-  }
-}
