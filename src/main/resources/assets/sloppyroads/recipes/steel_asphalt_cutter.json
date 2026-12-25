@@ -1,0 +1,20 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "XX ",
+    "XX ",
+    "  M"
+  ],
+  "key": {
+    "X": {
+      "type": "forge:ore_dict",
+      "ore": "ingotSteel"
+    },
+    "M": {
+      "item": "sloppyroads:asphalt_mixer_mainboard"
+    }
+  },
+  "result": {
+    "item": "sloppyroads:steel_asphalt_cutter"
+  }
+}

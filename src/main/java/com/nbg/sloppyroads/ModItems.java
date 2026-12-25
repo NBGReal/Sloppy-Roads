@@ -15,7 +15,7 @@ public final class ModItems {
             "Advanced Asphalt Mixer Mainboard");
 
     public static final Item IRON_ASPHALT_CUTTER = createCutter("iron_asphalt_cutter", "Iron Asphalt Cutter", 1000);
-    public static final Item STEEL_ASPHALT_CUTTER = createCutter("steel_asphalt_cutter", "Steel Asphalt Cutter", 2500);
+    public static final Item STEEL_ASPHALT_CUTTER = createCutter("steel_asphalt_cutter", "Steel Asphalt Cutter", 3500);
     public static final Item DIAMOND_ASPHALT_CUTTER = createCutter("diamond_asphalt_cutter", "Diamond Asphalt Cutter",
             8500);
 

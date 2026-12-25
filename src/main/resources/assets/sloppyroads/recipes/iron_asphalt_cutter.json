@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XX ",
+    "XX ",
+    "  M"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "sloppyroads:asphalt_mixer_mainboard"
+    }
+  },
+  "result": {
+    "item": "sloppyroads:iron_asphalt_cutter"
+  }
+}

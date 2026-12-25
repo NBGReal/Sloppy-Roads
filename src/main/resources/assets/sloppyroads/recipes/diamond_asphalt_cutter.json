@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XX ",
+    "XX ",
+    "  M"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "sloppyroads:advanced_asphalt_mixer_mainboard"
+    }
+  },
+  "result": {
+    "item": "sloppyroads:diamond_asphalt_cutter"
+  }
+}
