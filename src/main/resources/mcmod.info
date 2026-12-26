@@ -1,0 +1,13 @@
+[
+	{
+		"modid": "sloppyroads",
+		"name": "Sloppy Roads",
+		"version": "1.0.0",
+		"mcversion": "1.12.2",
+		"description": "A mod for Minecraft 1.12.2 designed with Cleanroom in mind.",
+		"authorList": ["NBG","Claude"],
+		"credits": "NBG, Sonnet 5.6 and the Cleanroom team (for making 1.12.2 even better)",
+		"url": "https://github.com/NBGReal/Sloppy-Roads",
+		"logoFile": "vignette.png"
+	}
+]
