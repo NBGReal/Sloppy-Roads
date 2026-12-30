@@ -58,6 +58,8 @@ tile.sloppyroads.thick_mid_corner_left_paint_white.name=Thick Mid Corner Left (W
 tile.sloppyroads.thick_mid_corner_right_paint_white.name=Thick Mid Corner Right (White)
 tile.sloppyroads.parallel_stripes_paint_white.name=Parallel Stripes (White)
 tile.sloppyroads.thick_parallel_stripes_paint_white.name=Thick Parallel Stripes (White)
+tile.sloppyroads.t_line_paint_white.name=T Line (White)
+tile.sloppyroads.thick_t_line_paint_white.name=Thick T Line (White)
 tile.sloppyroads.straight_line_paint_yellow.name=Straight Line (Yellow)
 tile.sloppyroads.thick_straight_line_paint_yellow.name=Thick Straight Line (Yellow)
 tile.sloppyroads.double_straight_line_paint_yellow.name=Double Straight Line (Yellow)
@@ -91,6 +93,8 @@ tile.sloppyroads.thick_mid_corner_left_paint_yellow.name=Thick Mid Corner Left (
 tile.sloppyroads.thick_mid_corner_right_paint_yellow.name=Thick Mid Corner Right (Yellow)
 tile.sloppyroads.parallel_stripes_paint_yellow.name=Parallel Stripes (Yellow)
 tile.sloppyroads.thick_parallel_stripes_paint_yellow.name=Thick Parallel Stripes (Yellow)
+tile.sloppyroads.t_line_paint_yellow.name=T Line (Yellow)
+tile.sloppyroads.thick_t_line_paint_yellow.name=Thick T Line (Yellow)
 
 tile.sloppyroads.paint_bench.name=Paint Bench
 gui.sloppyroads.paint_bench.white=White
@@ -101,7 +105,5 @@ gui.sloppyroads.paint_bench.yellow_dye=Yellow dye
 item.sloppyroads.iron_asphalt_cutter.name=Iron Asphalt Cutter
 item.sloppyroads.steel_asphalt_cutter.name=Steel Asphalt Cutter
 item.sloppyroads.diamond_asphalt_cutter.name=Diamond Asphalt Cutter
-tile.sloppyroads.t_line_paint_white.name=T Line (White)
-tile.sloppyroads.thick_t_line_paint_white.name=Thick T Line (White)
-tile.sloppyroads.t_line_paint_yellow.name=T Line (Yellow)
-tile.sloppyroads.thick_t_line_paint_yellow.name=Thick T Line (Yellow)
+
+

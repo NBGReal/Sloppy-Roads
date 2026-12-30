@@ -58,6 +58,8 @@ tile.sloppyroads.thick_mid_corner_left_paint_white.name=Colț pe mijloc stânga 
 tile.sloppyroads.thick_mid_corner_right_paint_white.name=Colț pe mijloc dreapta gros (Alb)
 tile.sloppyroads.parallel_stripes_paint_white.name=Linii paralele (Alb)
 tile.sloppyroads.thick_parallel_stripes_paint_white.name=Linii paralele groase (Alb)
+tile.sloppyroads.t_line_paint_white.name=Linie T (Alb)
+tile.sloppyroads.thick_t_line_paint_white.name=Linie T groasă (Alb)
 tile.sloppyroads.straight_line_paint_yellow.name=Straight Line (Galben)
 tile.sloppyroads.thick_straight_line_paint_yellow.name=Thick Straight Line (Galben)
 tile.sloppyroads.double_straight_line_paint_yellow.name=Double Straight Line (Galben)
@@ -91,6 +93,8 @@ tile.sloppyroads.thick_mid_corner_left_paint_yellow.name=Thick Mid Corner Left (
 tile.sloppyroads.thick_mid_corner_right_paint_yellow.name=Thick Mid Corner Right (Galben)
 tile.sloppyroads.parallel_stripes_paint_yellow.name=Parallel Stripes (Galben)
 tile.sloppyroads.thick_parallel_stripes_paint_yellow.name=Thick Parallel Stripes (Galben)
+tile.sloppyroads.t_line_paint_yellow.name=Linie T (Yellow)
+tile.sloppyroads.thick_t_line_paint_yellow.name=Linie T galbenă (Yellow)
 
 tile.sloppyroads.paint_bench.name=Masă de vopsit
 gui.sloppyroads.paint_bench.white=Alb
