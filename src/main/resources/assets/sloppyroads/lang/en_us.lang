@@ -101,3 +101,7 @@ gui.sloppyroads.paint_bench.yellow_dye=Yellow dye
 item.sloppyroads.iron_asphalt_cutter.name=Iron Asphalt Cutter
 item.sloppyroads.steel_asphalt_cutter.name=Steel Asphalt Cutter
 item.sloppyroads.diamond_asphalt_cutter.name=Diamond Asphalt Cutter
+tile.sloppyroads.t_line_paint_white.name=T Line (White)
+tile.sloppyroads.thick_t_line_paint_white.name=Thick T Line (White)
+tile.sloppyroads.t_line_paint_yellow.name=T Line (Yellow)
+tile.sloppyroads.thick_t_line_paint_yellow.name=Thick T Line (Yellow)
