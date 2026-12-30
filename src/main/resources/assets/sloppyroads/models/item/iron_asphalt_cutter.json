@@ -1,5 +1,5 @@
 {
-  "parent": "item/handheld",
+  "parent": "sloppyroads:item/asphalt_cutter",
   "textures": {
     "layer0": "sloppyroads:items/iron_asphalt_cutter"
   }
