@@ -2,7 +2,7 @@
 	{
 		"modid": "sloppyroads",
 		"name": "Sloppy Roads",
-		"version": "1.0.0",
+		"version": "1.0.1",
 		"mcversion": "1.12.2",
 		"description": "A mod for Minecraft 1.12.2 designed with Cleanroom in mind.",
 		"authorList": ["NBG","Claude"],
