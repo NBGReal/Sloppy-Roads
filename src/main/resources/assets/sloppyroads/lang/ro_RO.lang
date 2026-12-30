@@ -1,0 +1,103 @@
+itemGroup.sloppyroads=Sloppy Roads
+
+sloppyroads.asphalt.height=%s (%spx)
+
+tile.sloppyroads.black_asphalt.name=Asfalt negru
+tile.sloppyroads.dark_grey_asphalt.name=Asfalt gri închis
+tile.sloppyroads.gray_asphalt.name=Asfalt gri
+tile.sloppyroads.light_gray_asphalt.name=Asfalt gri deschis
+
+tile.sloppyroads.asphalt_mixer.name=Malaxor de asfalt
+
+gui.sloppyroads.asphalt_mixer.gravel=Pietriș
+gui.sloppyroads.asphalt_mixer.sand=Nisip
+gui.sloppyroads.asphalt_mixer.coal=Cărbune
+gui.sloppyroads.asphalt_mixer.dye=Vopsea
+
+item.sloppyroads.asphalt_mixer_mainboard.name=Placă de bază pentru malaxor de asfalt 
+
+tile.sloppyroads.advanced_asphalt_mixer.name=Malaxor de asfalt avansant
+item.sloppyroads.advanced_asphalt_mixer_mainboard.name=Placă de bază avansată pentru malaxor de asfalt
+
+jei.sloppyroads.asphalt_mixer=Malaxor de asfalt
+
+subtitles.sloppyroads.asphalt_mixing=Malaxor de asfalt mergând
+
+tile.sloppyroads.arrow_paint_white.name=Săgeată (Alb)
+tile.sloppyroads.warning_paint_white.name=Avertisment (Alb)
+tile.sloppyroads.straight_line_paint_white.name=Linie dreaptă (Alb)
+tile.sloppyroads.thick_straight_line_paint_white.name=Linie dreaptă groasă (Alb)
+tile.sloppyroads.double_straight_line_paint_white.name=Linie dreaptă dublă (Alb)
+tile.sloppyroads.double_thick_straight_line_paint_white.name=Linie dreaptă dublă groasă (Alb)
+tile.sloppyroads.short_straight_line_paint_white.name=Linie dreaptă scurtă (Alb)
+tile.sloppyroads.short_thick_straight_line_paint_white.name=Linie dreaptă scurtă groasă (Alb)
+tile.sloppyroads.edge_line_paint_white.name=Linie pe margine (Alb)
+tile.sloppyroads.corner_line_paint_white.name=Linie în colț (Alb)
+tile.sloppyroads.cross_paint_white.name=Cruce (Alb)
+tile.sloppyroads.thick_cross_paint_white.name=Cruce groasă (Alb)
+tile.sloppyroads.double_cross_paint_white.name=Cruce dublă (Alb)
+tile.sloppyroads.double_thick_cross_paint_white.name=Cruce dublă groasă (Alb)
+tile.sloppyroads.crossing_paint_white.name=Trecere (Alb)
+tile.sloppyroads.hatching_box_paint_white.name=Caroiaj (Alb)
+tile.sloppyroads.chevron_paint_white.name=Chevron (Alb)
+tile.sloppyroads.arrow_head_paint_white.name=Cap de săgeată (Alb)
+tile.sloppyroads.arrow_head_small_paint_white.name=Cap de săgeată scurtă (Alb)
+tile.sloppyroads.arrow_normal_stem_paint_white.name=Săgeată cu tijă (Alb)
+tile.sloppyroads.arrow_thick_stem_paint_white.name=Săgeată cu tijă groasă (Alb)
+tile.sloppyroads.arrow_small_normal_stem_paint_white.name=Săgeată scurtă, tijă (Alb)
+tile.sloppyroads.arrow_small_thick_stem_paint_white.name=Săjeată scurtă, tijă groasă (Alb)
+tile.sloppyroads.diagonal_line_paint_white.name=Linie diagonală (Alb)
+tile.sloppyroads.thick_diagonal_line_paint_white.name=Linie diagonală groasă (Alb)
+tile.sloppyroads.short_diagonal_line_paint_white.name=Linie diagonală scurtă (Alb)
+tile.sloppyroads.short_thick_diagonal_line_paint_white.name=Linie scurtă diagnolă groasă (Alb)
+tile.sloppyroads.thick_edge_line_paint_white.name=Linie în margine (Alb)
+tile.sloppyroads.thick_corner_line_paint_white.name=Linie în margine groasă (Alb)
+tile.sloppyroads.mid_corner_left_paint_white.name=Colț pe mijloc stânga (Alb)
+tile.sloppyroads.mid_corner_right_paint_white.name=Colț pe mijloc dreapta (Alb)
+tile.sloppyroads.thick_mid_corner_left_paint_white.name=Colț pe mijloc stânga gros (Alb)
+tile.sloppyroads.thick_mid_corner_right_paint_white.name=Colț pe mijloc dreapta gros (Alb)
+tile.sloppyroads.parallel_stripes_paint_white.name=Linii paralele (Alb)
+tile.sloppyroads.thick_parallel_stripes_paint_white.name=Linii paralele groase (Alb)
+tile.sloppyroads.straight_line_paint_yellow.name=Straight Line (Galben)
+tile.sloppyroads.thick_straight_line_paint_yellow.name=Thick Straight Line (Galben)
+tile.sloppyroads.double_straight_line_paint_yellow.name=Double Straight Line (Galben)
+tile.sloppyroads.double_thick_straight_line_paint_yellow.name=Double Thick Straight Line (Galben)
+tile.sloppyroads.short_straight_line_paint_yellow.name=Short Straight Line (Galben)
+tile.sloppyroads.short_thick_straight_line_paint_yellow.name=Short Thick Straight Line (Galben)
+tile.sloppyroads.edge_line_paint_yellow.name=Edge Line (Galben)
+tile.sloppyroads.corner_line_paint_yellow.name=Corner Line (Galben)
+tile.sloppyroads.cross_paint_yellow.name=Cross (Galben)
+tile.sloppyroads.thick_cross_paint_yellow.name=Thick Cross (Galben)
+tile.sloppyroads.double_cross_paint_yellow.name=Double Cross (Galben)
+tile.sloppyroads.double_thick_cross_paint_yellow.name=Double Thick Cross (Galben)
+tile.sloppyroads.crossing_paint_yellow.name=Crossing (Galben)
+tile.sloppyroads.hatching_box_paint_yellow.name=Hatching Box (Galben)
+tile.sloppyroads.chevron_paint_yellow.name=Chevron (Galben)
+tile.sloppyroads.arrow_head_paint_yellow.name=Arrow Head (Galben)
+tile.sloppyroads.arrow_head_small_paint_yellow.name=Arrow Head Small (Galben)
+tile.sloppyroads.arrow_normal_stem_paint_yellow.name=Arrow Normal Stem (Galben)
+tile.sloppyroads.arrow_thick_stem_paint_yellow.name=Arrow Thick Stem (Galben)
+tile.sloppyroads.arrow_small_normal_stem_paint_yellow.name=Arrow Small Normal Stem (Galben)
+tile.sloppyroads.arrow_small_thick_stem_paint_yellow.name=Arrow Small Thick Stem (Galben)
+tile.sloppyroads.diagonal_line_paint_yellow.name=Diagonal Line (Galben)
+tile.sloppyroads.thick_diagonal_line_paint_yellow.name=Thick Diagonal Line (Galben)
+tile.sloppyroads.short_diagonal_line_paint_yellow.name=Short Diagonal Line (Galben)
+tile.sloppyroads.short_thick_diagonal_line_paint_yellow.name=Short Thick Diagonal Line (Galben)
+tile.sloppyroads.thick_edge_line_paint_yellow.name=Thick Edge Line (Galben)
+tile.sloppyroads.thick_corner_line_paint_yellow.name=Thick Corner Line (Galben)
+tile.sloppyroads.mid_corner_left_paint_yellow.name=Mid Corner Left (Galben)
+tile.sloppyroads.mid_corner_right_paint_yellow.name=Mid Corner Right (Galben)
+tile.sloppyroads.thick_mid_corner_left_paint_yellow.name=Thick Mid Corner Left (Galben)
+tile.sloppyroads.thick_mid_corner_right_paint_yellow.name=Thick Mid Corner Right (Galben)
+tile.sloppyroads.parallel_stripes_paint_yellow.name=Parallel Stripes (Galben)
+tile.sloppyroads.thick_parallel_stripes_paint_yellow.name=Thick Parallel Stripes (Galben)
+
+tile.sloppyroads.paint_bench.name=Masă de vopsit
+gui.sloppyroads.paint_bench.white=Alb
+gui.sloppyroads.paint_bench.yellow=Galben
+gui.sloppyroads.paint_bench.white_dye=Vopsea albă
+gui.sloppyroads.paint_bench.yellow_dye=Vopsea galbenă
+
+item.sloppyroads.iron_asphalt_cutter.name=Tăietor de asfalt de fier
+item.sloppyroads.steel_asphalt_cutter.name=Tăietor de asfalt de oțel
+item.sloppyroads.diamond_asphalt_cutter.name=Tăietor de asfalt din diamant
