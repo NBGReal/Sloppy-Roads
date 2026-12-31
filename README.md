@@ -19,6 +19,14 @@ The mod has 3 unique tools for roads and paints:
 - Asphalt Cutter: Cuts asphalt by 2px per click. Comes in three tiers.
 - Paint Bench: Create road paints with white or yellow dye.
 
+## Roadmap
+
+Content which I plan on adding to future releases in no particular order (This list will be updated in the future):
+
+- Road paint related to curves and other highway stuff
+- Road maintenance system
+- A few more asphalt colors
+
 ## Gallery
 <img width="1920" height="1200" alt="2026-12-26_02 15 29" src="https://github.com/user-attachments/assets/2a166f32-a6b3-41cb-9b4d-08d299ccb0ff" />
 <img width="1920" height="1200" alt="2026-12-31_02 15 27" src="https://github.com/user-attachments/assets/473db126-8b35-411d-b960-cae8f67bf251" />
