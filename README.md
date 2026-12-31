@@ -21,5 +21,5 @@ The mod has 3 unique tools for roads and paints:
 
 ## Gallery
 <img width="1920" height="1200" alt="2026-12-26_02 15 29" src="https://github.com/user-attachments/assets/2a166f32-a6b3-41cb-9b4d-08d299ccb0ff" />
-<img width="1920" height="1200" alt="2026-12-26_02 17 19" src="https://github.com/user-attachments/assets/db5b4702-7ed1-490f-98eb-3fdb7027470b" />
-<img width="1920" height="1200" alt="2026-12-26_02 22 54" src="https://github.com/user-attachments/assets/4d466874-51d9-4e00-8461-716ccbc7f598" />
+<img width="1920" height="1200" alt="2026-12-31_02 15 27" src="https://github.com/user-attachments/assets/473db126-8b35-411d-b960-cae8f67bf251" />
+<img width="1920" height="1200" alt="2026-12-31_01 26 53" src="https://github.com/user-attachments/assets/67defbdc-399c-4133-b713-d46f8450d6dd" />
