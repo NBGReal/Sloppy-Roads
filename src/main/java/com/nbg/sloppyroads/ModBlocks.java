@@ -42,8 +42,6 @@ public final class ModBlocks {
 
     /** Registry name and English name of every road paint, in creative tab order. */
     private static final String[][] PAINT_NAMES = {
-            { "arrow_paint_white", "Arrow (White)" },
-            { "warning_paint_white", "Warning (White)" },
             { "straight_line_paint_white", "Straight Line (White)" },
             { "thick_straight_line_paint_white", "Thick Straight Line (White)" },
             { "double_straight_line_paint_white", "Double Straight Line (White)" },
