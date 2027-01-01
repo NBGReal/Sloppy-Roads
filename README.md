@@ -26,6 +26,7 @@ Content which I plan on adding to future releases in no particular order (This l
 - Road paint related to curves and other highway stuff
 - Road maintenance system
 - A few more asphalt colors
+- Sidewalks
 
 ## Gallery
 <img width="1920" height="1200" alt="2026-12-26_02 15 29" src="https://github.com/user-attachments/assets/2a166f32-a6b3-41cb-9b4d-08d299ccb0ff" />
