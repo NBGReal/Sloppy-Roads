@@ -23,8 +23,6 @@ jei.sloppyroads.asphalt_mixer=Malaxor de asfalt
 
 subtitles.sloppyroads.asphalt_mixing=Malaxor de asfalt mergând
 
-tile.sloppyroads.arrow_paint_white.name=Săgeată (Alb)
-tile.sloppyroads.warning_paint_white.name=Avertisment (Alb)
 tile.sloppyroads.straight_line_paint_white.name=Linie dreaptă (Alb)
 tile.sloppyroads.thick_straight_line_paint_white.name=Linie dreaptă groasă (Alb)
 tile.sloppyroads.double_straight_line_paint_white.name=Linie dreaptă dublă (Alb)
